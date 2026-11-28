@@ -535,7 +535,7 @@
 "\u014cura": 2
 },
 "empty": {
-"Adzuna (many employers)": 354
+"Adzuna (many employers)": 355
 },
 "errors": {
 "Abbott": 9,
@@ -583,7 +583,7 @@
 "Northern Trust": 8,
 "Oscar Health": 1,
 "PNC": 9,
-"Palantir": 3,
+"Palantir": 4,
 "PayPal": 8,
 "Pfizer": 9,
 "Porch Insurance": 7,
@@ -607,12 +607,12 @@
 "Unum": 6,
 "Veeva Systems": 4,
 "Wells Fargo": 9,
-"Zelis": 399,
+"Zelis": 400,
 "Zillow": 9
 },
 "lower": 440,
 "reposts": 309,
-"runs": 399,
+"runs": 400,
 "tier1": 38,
 "tier2": 217,
 "week": "2026-W48"
