@@ -535,7 +535,7 @@
 "\u014cura": 2
 },
 "empty": {
-"Adzuna (many employers)": 385
+"Adzuna (many employers)": 386
 },
 "errors": {
 "Abbott": 9,
@@ -561,7 +561,7 @@
 "Fifth Third Bank": 8,
 "Fiserv": 9,
 "Freddie Mac": 10,
-"Gopuff": 4,
+"Gopuff": 5,
 "Great American Insurance": 9,
 "Guardian Life": 9,
 "Highmark Health": 7,
@@ -607,12 +607,12 @@
 "Unum": 6,
 "Veeva Systems": 4,
 "Wells Fargo": 9,
-"Zelis": 432,
+"Zelis": 433,
 "Zillow": 9
 },
 "lower": 442,
 "reposts": 309,
-"runs": 432,
+"runs": 433,
 "tier1": 38,
 "tier2": 217,
 "week": "2026-W48"
