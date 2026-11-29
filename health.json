@@ -373,6 +373,7 @@
 "Pronghorn": 1,
 "Purple Drive Technologies LLC": 2,
 "Pyramid, Inc": 1,
+"Q1 Technologies, Inc": 1,
 "QUANTUM TECHNOLOGIES LLC": 3,
 "Quest Diagnostics": 1,
 "RADGOV INC": 1,
@@ -617,13 +618,13 @@
 "Veeva Systems": 4,
 "Wealthfront": 1,
 "Wells Fargo": 9,
-"Zelis": 462,
+"Zelis": 463,
 "Zillow": 9
 },
 "lower": 457,
-"reposts": 323,
-"runs": 462,
+"reposts": 327,
+"runs": 463,
 "tier1": 40,
-"tier2": 219,
+"tier2": 220,
 "week": "2026-W48"
 }
