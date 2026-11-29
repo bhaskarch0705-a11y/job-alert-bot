@@ -541,7 +541,7 @@
 "\u014cura": 2
 },
 "empty": {
-"Adzuna (many employers)": 400
+"Adzuna (many employers)": 401
 },
 "errors": {
 "Abbott": 9,
@@ -612,13 +612,14 @@
 "USAA": 7,
 "Unum": 6,
 "Veeva Systems": 4,
+"Wealthfront": 1,
 "Wells Fargo": 9,
-"Zelis": 448,
+"Zelis": 449,
 "Zillow": 9
 },
 "lower": 454,
 "reposts": 322,
-"runs": 448,
+"runs": 449,
 "tier1": 40,
 "tier2": 218,
 "week": "2026-W48"
