@@ -14,21 +14,22 @@
 "goLance": 1
 },
 "empty": {
-"Adzuna (many employers)": 13
+"Adzuna (many employers)": 14
 },
 "errors": {
 "Bank of America": 1,
 "Cardinal Health": 1,
+"Fidelity": 1,
 "Mastercard": 1,
 "Spotify": 1,
 "State Street": 1,
 "Truist": 1,
 "UMB Bank": 1,
-"Zelis": 16
+"Zelis": 17
 },
 "lower": 12,
 "reposts": 32,
-"runs": 16,
+"runs": 17,
 "tier1": 2,
 "tier2": 2,
 "week": "2026-W49"
