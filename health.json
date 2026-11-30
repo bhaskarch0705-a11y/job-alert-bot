@@ -546,12 +546,13 @@
 "\u014cura": 2
 },
 "empty": {
-"Adzuna (many employers)": 455
+"Adzuna (many employers)": 456
 },
 "errors": {
 "Abbott": 9,
 "Adobe": 8,
 "Affirm": 1,
+"Aledade": 1,
 "Allstate": 9,
 "BECU": 6,
 "Bank of America": 6,
@@ -619,12 +620,12 @@
 "Veeva Systems": 4,
 "Wealthfront": 1,
 "Wells Fargo": 9,
-"Zelis": 510,
+"Zelis": 511,
 "Zillow": 9
 },
 "lower": 458,
 "reposts": 327,
-"runs": 510,
+"runs": 511,
 "tier1": 40,
 "tier2": 220,
 "week": "2026-W48"
