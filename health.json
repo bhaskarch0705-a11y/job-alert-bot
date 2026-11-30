@@ -220,6 +220,7 @@
 "HRC Global Services": 1,
 "Hanover Insurance Group": 1,
 "Harnham": 1,
+"Hermes": 1,
 "Highmark Health": 1,
 "Home Depot": 1,
 "Howmet Aerospace": 1,
@@ -618,12 +619,12 @@
 "Veeva Systems": 4,
 "Wealthfront": 1,
 "Wells Fargo": 9,
-"Zelis": 490,
+"Zelis": 491,
 "Zillow": 9
 },
-"lower": 457,
+"lower": 458,
 "reposts": 327,
-"runs": 490,
+"runs": 491,
 "tier1": 40,
 "tier2": 220,
 "week": "2026-W48"
