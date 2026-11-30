@@ -9,16 +9,17 @@
 "Guidehouse": 4,
 "Nelnet": 1,
 "Ova Technologies": 1,
+"PayPal": 1,
 "TEKsystems": 1,
 "Unum": 1,
 "Woongjin, Inc": 1,
 "goLance": 1
 },
 "empty": {
-"Adzuna (many employers)": 16
+"Adzuna (many employers)": 17
 },
 "errors": {
-"Bank of America": 1,
+"Bank of America": 2,
 "Cardinal Health": 1,
 "Fidelity": 1,
 "Mastercard": 1,
@@ -27,12 +28,12 @@
 "Truist": 1,
 "UMB Bank": 1,
 "Unum": 1,
-"Zelis": 20
+"Zelis": 21
 },
 "lower": 12,
 "reposts": 34,
-"runs": 20,
-"tier1": 2,
+"runs": 21,
+"tier1": 3,
 "tier2": 3,
 "week": "2026-W49"
 }
