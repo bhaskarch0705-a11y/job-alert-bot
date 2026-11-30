@@ -2,6 +2,7 @@
 "alerts": {
 "Addison Group": 1,
 "Amazon": 2,
+"Amplitude": 1,
 "Bank of America": 1,
 "Black Cape": 1,
 "Capital One": 1,
@@ -13,7 +14,7 @@
 "goLance": 1
 },
 "empty": {
-"Adzuna (many employers)": 12
+"Adzuna (many employers)": 13
 },
 "errors": {
 "Bank of America": 1,
@@ -23,12 +24,12 @@
 "State Street": 1,
 "Truist": 1,
 "UMB Bank": 1,
-"Zelis": 15
+"Zelis": 16
 },
 "lower": 12,
 "reposts": 32,
-"runs": 15,
+"runs": 16,
 "tier1": 2,
-"tier2": 1,
+"tier2": 2,
 "week": "2026-W49"
 }
