@@ -5,7 +5,7 @@
 "Amplitude": 1,
 "Bank of America": 1,
 "Black Cape": 1,
-"Capital One": 1,
+"Capital One": 2,
 "Guidehouse": 4,
 "Nelnet": 1,
 "Ova Technologies": 1,
@@ -16,24 +16,25 @@
 "goLance": 1
 },
 "empty": {
-"Adzuna (many employers)": 17
+"Adzuna (many employers)": 18
 },
 "errors": {
 "Bank of America": 2,
 "Cardinal Health": 1,
 "Fidelity": 1,
 "Mastercard": 1,
+"Raymond James": 1,
 "Spotify": 1,
 "State Street": 1,
 "Truist": 1,
 "UMB Bank": 1,
 "Unum": 1,
-"Zelis": 21
+"Zelis": 22
 },
 "lower": 12,
 "reposts": 34,
-"runs": 21,
-"tier1": 3,
+"runs": 22,
+"tier1": 4,
 "tier2": 3,
 "week": "2026-W49"
 }
