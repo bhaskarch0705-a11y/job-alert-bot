@@ -1,11 +1,15 @@
 {
 "alerts": {
+"Addison Group": 1,
 "Amazon": 2,
 "Bank of America": 1,
+"Black Cape": 1,
 "Capital One": 1,
-"Guidehouse": 2,
+"Guidehouse": 4,
 "Nelnet": 1,
+"Ova Technologies": 1,
 "Unum": 1,
+"Woongjin, Inc": 1,
 "goLance": 1
 },
 "empty": {
@@ -17,11 +21,13 @@
 "Mastercard": 1,
 "Spotify": 1,
 "State Street": 1,
-"Zelis": 13
+"Truist": 1,
+"UMB Bank": 1,
+"Zelis": 14
 },
-"lower": 6,
-"reposts": 14,
-"runs": 13,
+"lower": 12,
+"reposts": 32,
+"runs": 14,
 "tier1": 2,
 "tier2": 1,
 "week": "2026-W49"
