@@ -1,6 +1,7 @@
 {
 "alerts": {
 "Amazon": 2,
+"Bank of America": 1,
 "Capital One": 1,
 "Guidehouse": 2,
 "Nelnet": 1,
@@ -8,18 +9,18 @@
 "goLance": 1
 },
 "empty": {
-"Adzuna (many employers)": 5
+"Adzuna (many employers)": 6
 },
 "errors": {
 "Bank of America": 1,
 "Cardinal Health": 1,
 "Mastercard": 1,
-"Zelis": 6
+"Zelis": 7
 },
 "lower": 6,
-"reposts": 12,
-"runs": 6,
-"tier1": 1,
+"reposts": 13,
+"runs": 7,
+"tier1": 2,
 "tier2": 1,
 "week": "2026-W49"
 }
