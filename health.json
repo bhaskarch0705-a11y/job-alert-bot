@@ -6,6 +6,7 @@
 "Bank of America": 1,
 "Black Cape": 1,
 "Capital One": 2,
+"Cardinal Health": 1,
 "Guidehouse": 4,
 "Ignite IT": 1,
 "Nelnet": 1,
@@ -17,7 +18,7 @@
 "goLance": 1
 },
 "empty": {
-"Adzuna (many employers)": 43
+"Adzuna (many employers)": 44
 },
 "errors": {
 "Bank of America": 2,
@@ -31,12 +32,13 @@
 "Truist": 1,
 "UMB Bank": 1,
 "Unum": 1,
-"Zelis": 50
+"Veeva Systems": 1,
+"Zelis": 51
 },
 "lower": 13,
-"reposts": 35,
-"runs": 50,
-"tier1": 4,
+"reposts": 36,
+"runs": 51,
+"tier1": 5,
 "tier2": 3,
 "week": "2026-W49"
 }
