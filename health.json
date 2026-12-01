@@ -45,10 +45,11 @@
 "goLance": 1
 },
 "empty": {
-"Adzuna (many employers)": 47
+"Adzuna (many employers)": 48
 },
 "errors": {
 "Bank of America": 2,
+"Blue Cross Blue Shield of Louisiana": 1,
 "Cardinal Health": 1,
 "Fidelity": 1,
 "Lyra Health": 1,
@@ -62,11 +63,11 @@
 "Unum": 1,
 "Veeva Systems": 1,
 "Vida Health": 1,
-"Zelis": 56
+"Zelis": 57
 },
 "lower": 35,
 "reposts": 85,
-"runs": 56,
+"runs": 57,
 "tier1": 5,
 "tier2": 13,
 "week": "2026-W49"
