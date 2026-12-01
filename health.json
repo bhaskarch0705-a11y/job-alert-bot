@@ -7,6 +7,7 @@
 "Black Cape": 1,
 "Capital One": 2,
 "Guidehouse": 4,
+"Ignite IT": 1,
 "Nelnet": 1,
 "Ova Technologies": 1,
 "PayPal": 1,
@@ -30,11 +31,11 @@
 "Truist": 1,
 "UMB Bank": 1,
 "Unum": 1,
-"Zelis": 36
+"Zelis": 37
 },
-"lower": 12,
+"lower": 13,
 "reposts": 35,
-"runs": 36,
+"runs": 37,
 "tier1": 4,
 "tier2": 3,
 "week": "2026-W49"
