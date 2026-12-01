@@ -16,7 +16,7 @@
 "goLance": 1
 },
 "empty": {
-"Adzuna (many employers)": 29
+"Adzuna (many employers)": 30
 },
 "errors": {
 "Bank of America": 2,
@@ -30,11 +30,11 @@
 "Truist": 1,
 "UMB Bank": 1,
 "Unum": 1,
-"Zelis": 35
+"Zelis": 36
 },
 "lower": 12,
 "reposts": 35,
-"runs": 35,
+"runs": 36,
 "tier1": 4,
 "tier2": 3,
 "week": "2026-W49"
