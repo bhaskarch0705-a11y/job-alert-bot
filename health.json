@@ -3,6 +3,7 @@
 "ACO, Inc.": 1,
 "AMAZON": 1,
 "Addison Group": 1,
+"Allstate": 1,
 "Amazon": 2,
 "Amivero": 1,
 "Amplitude": 1,
@@ -77,14 +78,14 @@
 "steampunk": 1
 },
 "empty": {
-"Adzuna (many employers)": 55
+"Adzuna (many employers)": 56
 },
 "errors": {
 "Bank of America": 2,
 "Blue Cross Blue Shield of Louisiana": 1,
 "CVS Health / Aetna": 1,
 "Cardinal Health": 1,
-"Elevance Health": 1,
+"Elevance Health": 2,
 "Fidelity": 1,
 "Lyra Health": 1,
 "Mastercard": 1,
@@ -99,12 +100,12 @@
 "Unum": 2,
 "Veeva Systems": 1,
 "Vida Health": 1,
-"Zelis": 67
+"Zelis": 68
 },
 "lower": 58,
-"reposts": 91,
-"runs": 67,
-"tier1": 12,
+"reposts": 92,
+"runs": 68,
+"tier1": 13,
 "tier2": 21,
 "week": "2026-W49"
 }
