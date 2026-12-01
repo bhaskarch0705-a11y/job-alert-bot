@@ -64,7 +64,7 @@
 "steampunk": 1
 },
 "empty": {
-"Adzuna (many employers)": 50
+"Adzuna (many employers)": 51
 },
 "errors": {
 "Bank of America": 2,
@@ -76,19 +76,20 @@
 "Mastercard": 1,
 "Medtronic": 3,
 "Palantir": 1,
+"PayPal": 1,
 "Raymond James": 1,
 "Spotify": 1,
 "State Street": 1,
 "Truist": 1,
 "UMB Bank": 1,
-"Unum": 1,
+"Unum": 2,
 "Veeva Systems": 1,
 "Vida Health": 1,
-"Zelis": 60
+"Zelis": 61
 },
 "lower": 44,
 "reposts": 87,
-"runs": 60,
+"runs": 61,
 "tier1": 11,
 "tier2": 17,
 "week": "2026-W49"
