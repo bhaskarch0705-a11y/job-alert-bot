@@ -1,5 +1,29 @@
 {
-"pending": [],
+"pending": [
+{
+"id": "ab:commure:6869044f-96e0-4729-b194-ba91e48962ca",
+"title": "Operations Analyst - Enrollment (Bangladesh)",
+"url": "https://jobs.ashbyhq.com/Commure/6869044f-96e0-4729-b194-ba91e48962ca",
+"location": "Dhaka, Bangladesh",
+"age": 0.0019262980092592595,
+"pay": "",
+"company": "Commure",
+"priority_company": true,
+"gem": false,
+"years": null,
+"mode": "On-site",
+"note": "",
+"h1b": "H-1B: no data-role filings found (FY2026 Q1 to FY2026 Q4)",
+"score": 65,
+"tier": 2,
+"domain": "core",
+"tools": [
+"Excel",
+"SQL"
+],
+"why": "Domain +40 (domain company) | Tools +10 (Excel, SQL) | Title +10 | Exp +5 (not stated)"
+}
+],
 "pending_low": [],
 "last_slot": "2026-12-03-12"
 }
