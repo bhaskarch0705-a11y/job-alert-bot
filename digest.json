@@ -1,5 +1,38 @@
 {
-"pending": [],
+"pending": [
+{
+"id": "wd:zillow:P751676",
+"title": "Software Development Engineer, Big Data",
+"url": "https://zillow.wd5.myworkdayjobs.com/Zillow_Group_External/job/Remote-USA/Software-Development-Engineer--Big-Data_P751676-1",
+"location": "Remote-USA",
+"age": 1,
+"pay": "$139,400.00 - $222,600.00",
+"company": "Zillow",
+"priority_company": false,
+"gem": false,
+"years": 3,
+"mode": "Remote",
+"note": "",
+"h1b": "H-1B: 21 data-role filings, 83 total (FY2026 Q1 to FY2026 Q4)",
+"score": 50,
+"tier": 2,
+"domain": "other",
+"tools": [
+"AWS",
+"Airflow",
+"Databricks",
+"Kafka",
+"LLM",
+"LLMS",
+"Python",
+"SQL",
+"Scala",
+"Spark",
+"Unitycatalog"
+],
+"why": "Tools +30 (AWS, Airflow, Databricks, Kafka, LLM, LLMS) | Title +10 | Exp +10 (asks 3 yrs)"
+}
+],
 "pending_low": [],
 "last_slot": "2026-12-04-12"
 }
