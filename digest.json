@@ -1,5 +1,51 @@
 {
-"pending": [],
+"pending": [
+{
+"id": "or:jpmc:210814342",
+"title": "Party Reference Data Analyst",
+"url": "https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210814342",
+"location": "Newark, DE, United States",
+"age": 0.6883708426851852,
+"pay": "",
+"company": "JPMorgan Chase",
+"priority_company": true,
+"gem": false,
+"years": null,
+"mode": "On-site",
+"note": "",
+"h1b": "H-1B: 583 data-role filings, 3286 total (FY2026 Q1 to FY2026 Q4)",
+"score": 75,
+"tier": 2,
+"domain": "core",
+"tools": [],
+"why": "Domain +40 (domain company) | Top title +30 | Exp +5 (not stated)"
+},
+{
+"id": "wd:thermofisher:R-01376947",
+"title": "Business Intelligence Analyst \u2013 WFM Reporting",
+"url": "https://thermofisher.wd5.myworkdayjobs.com/ThermoFisherCareers/job/Budapest-Hungary/Business-Intelligence-Analyst---WFM-Reporting_R-01376947",
+"location": "Budapest, Hungary",
+"age": 1,
+"pay": "",
+"company": "Thermo Fisher",
+"priority_company": false,
+"gem": false,
+"years": null,
+"mode": "Hybrid",
+"note": "",
+"h1b": "H-1B: 32 data-role filings, 169 total (FY2026 Q1 to FY2026 Q4)",
+"score": 65,
+"tier": 2,
+"domain": "second",
+"tools": [
+"Data modeling",
+"Power BI",
+"Powerquery",
+"SQL"
+],
+"why": "Fin/ops/revenue +20 (forecasting, revenue) | Tools +20 (Data modeling, Power BI, Powerquery, SQL) | Title +20 | Exp +5 (not stated)"
+}
+],
 "pending_low": [],
 "last_slot": "2026-12-04-10"
 }
