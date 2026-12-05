@@ -38,6 +38,7 @@ jobs:
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           RESUME_PROFILE: ${{ secrets.RESUME_PROFILE }}
+          RESUME_RULES: ${{ secrets.RESUME_RULES }}
           INTERVAL_MIN: "10"
           LOOP_MIN: "55"
         run: |

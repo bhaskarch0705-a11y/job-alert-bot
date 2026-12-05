@@ -11,6 +11,8 @@ Needs two GitHub secrets:
   ANTHROPIC_API_KEY  your Claude API key (console.anthropic.com)
   RESUME_PROFILE     your candidate profile text (contacts, roles, dates, real stories,
                      confirmed skills). Kept as a secret because this repo is public.
+Optional:
+  RESUME_RULES       your own resume rules. When set, they replace the built-in rules.
 
 Test on your computer without email:
   python resume_maker.py job.json      (job.json has title, company, url, text)
@@ -31,7 +33,7 @@ from docx.shared import Inches, Pt
 ROOT = Path(__file__).parent
 OUT_DIR = ROOT / "resumes_out"
 
-RULES = """You tailor resumes for the candidate described in CANDIDATE PROFILE. Follow every rule.
+DEFAULT_RULES = """You tailor resumes for the candidate described in CANDIDATE PROFILE. Follow every rule.
 
 ROUTING (pick one track from the job):
 - DE track (data engineer, analytics engineer, ETL, platform, pipeline roles): name, email and
@@ -75,7 +77,12 @@ CONTENT:
 - Never use em dashes or en dashes anywhere. Use commas, colons or hyphens.
 - If the posting says no sponsorship, US citizens only, or clearance required, put it in "flags".
 
-Return ONLY a JSON object, no prose, no code fences:
+"""
+
+# The output format is fixed so the .docx builder can read it. Your own rules (secret
+# RESUME_RULES) replace DEFAULT_RULES above; this part is always added after them.
+OUTPUT_SPEC = """Whatever the rules above say, never use em dashes, and return ONLY a JSON object,
+no prose, no code fences:
 {
  "ats_match": 0-100 integer, your honest estimate of keyword match against the JD,
  "track": "DE" | "DA" | "BA",
@@ -98,7 +105,7 @@ def _call_claude(job, profile):
     body = {
         "model": cfg.get("model", "claude-sonnet-5-5"),
         "max_tokens": int(cfg.get("max_tokens", 8000)),
-        "system": RULES,
+        "system": (os.environ.get("RESUME_RULES") or DEFAULT_RULES) + "\n\n" + OUTPUT_SPEC,
         "messages": [{"role": "user", "content": prompt}],
     }
     req = Request("https://api.anthropic.com/v1/messages", data=json.dumps(body).encode(),
