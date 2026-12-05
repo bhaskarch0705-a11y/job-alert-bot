@@ -81,19 +81,24 @@ CONTENT:
 
 # The output format is fixed so the .docx builder can read it. Your own rules (secret
 # RESUME_RULES) replace DEFAULT_RULES above; this part is always added after them.
-OUTPUT_SPEC = """Whatever the rules above say, never use em dashes, and return ONLY a JSON object,
-no prose, no code fences:
+OUTPUT_SPEC = """Whatever the rules above say: never use em dashes, run the knockout checks before
+writing, and return ONLY a JSON object, no prose, no code fences. Your file is not seen by
+anyone until the candidate reviews it, so put every flag in the lists below.
 {
  "ats_match": 0-100 integer, your honest estimate of keyword match against the JD,
  "track": "DE" | "DA" | "BA",
- "name": "", "email": "", "phone": "", "location": "",
- "header": "" (hybrid header for DA track, else ""),
+ "name": "", "email": "", "phone": "", "location": "City, ST",
+ "header": "tagline for line 3, or empty",
  "summary": "",
  "skills": [{"category": "", "items": ""}],
- "experience": [{"title": "", "company": "", "dates": "", "bullets": [""], "tech": [""]}],
- "education": "",
+ "experience": [{"title": "", "company": "", "dates": "", "tech": [""], "bullets": [""]}],
+ "education": ["one line per degree"],
  "certifications": [""],
- "gaps": [""], "built_stories": [""], "flags": [""]
+ "knockouts": ["sponsorship, clearance, citizenship, onsite location, years, degree, PERM ad, scam signs"],
+ "built_stories": ["built story to prep"],
+ "metrics_to_confirm": ["new metric and where it is"],
+ "gaps": ["JD requirement with no honest bridge"],
+ "flags": ["anything else: location choice, pay, application system tips"]
 }"""
 
 
@@ -101,7 +106,8 @@ def _call_claude(job, profile):
     cfg = json.loads((ROOT / "config.json").read_text()).get("resume", {})
     prompt = (f"CANDIDATE PROFILE:\n{profile}\n\n"
               f"JOB POSTING\nTitle: {job['title']}\nCompany: {job['company']}\n"
-              f"Location: {job.get('location', '')}\n\n{job['text'][:24000]}")
+              f"Location: {job.get('location', '')} ({job.get('mode', '')})\n"
+              f"Apply link: {job.get('url', '')}\nPay: {job.get('pay', '')}\n\n{job['text'][:24000]}")
     body = {
         "model": cfg.get("model", "claude-sonnet-5-5"),
         "max_tokens": int(cfg.get("max_tokens", 8000)),
@@ -172,13 +178,13 @@ def build_docx(r, path):
     p = _para(doc, 2)
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     _font(p.add_run(r["name"]), "Georgia", 16, bold=True)
-    if r.get("header"):
-        p = _para(doc, 2)
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        _font(p.add_run(r["header"]), size=10, bold=True)
-    p = _para(doc, 4)
+    p = _para(doc, 2 if r.get("header") else 4)
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    _font(p.add_run(" | ".join(x for x in (r.get("location"), r.get("email"), r.get("phone")) if x)))
+    _font(p.add_run(" | ".join(x for x in (r.get("location"), r.get("phone"), r.get("email")) if x)))
+    if r.get("header"):
+        p = _para(doc, 4)
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        _font(p.add_run(r["header"]), bold=True)
 
     _header(doc, "Professional Summary")
     _font(_para(doc).add_run(r["summary"]))
@@ -196,17 +202,18 @@ def build_docx(r, path):
         p.paragraph_format.tab_stops.add_tab_stop(width, WD_TAB_ALIGNMENT.RIGHT)
         _font(p.add_run(f"{e['title']} | {e['company']}"), bold=True)
         _font(p.add_run("\t" + e["dates"]), bold=True)
+        if e.get("tech"):
+            tp = _para(doc, 1)
+            _font(tp.add_run(" \u00b7 ".join(e["tech"])), italic=True)
         for b in e["bullets"]:
             bp = doc.add_paragraph(style="List Bullet")
             bp.paragraph_format.space_after = Pt(1)
             _font(bp.add_run(b))
-        if e.get("tech"):
-            tp = _para(doc, 2)
-            _font(tp.add_run("Tech: "), bold=True, italic=True)
-            _font(tp.add_run(" · ".join(e["tech"])), italic=True)
 
     _header(doc, "Education")
-    _font(_para(doc).add_run(r["education"]))
+    edu = r["education"] if isinstance(r["education"], list) else [r["education"]]
+    for line in edu:
+        _font(_para(doc, 1).add_run(line))
 
     _header(doc, "Certifications")
     for c in r["certifications"]:
@@ -230,7 +237,8 @@ def make_resume(job):
                       f"{_safe(job['title'], 40)}.docx")
     build_docx(r, path)
     return {"ats": int(r.get("ats_match") or 0), "path": path, "track": r.get("track", ""),
-            "gaps": r.get("gaps") or [], "built": r.get("built_stories") or [],
+            "knockouts": r.get("knockouts") or [], "built": r.get("built_stories") or [],
+            "metrics": r.get("metrics_to_confirm") or [], "gaps": r.get("gaps") or [],
             "flags": r.get("flags") or []}
 
 
@@ -238,6 +246,6 @@ if __name__ == "__main__":
     job = json.loads(Path(sys.argv[1]).read_text())
     res = make_resume(job)
     print(f"ATS match: ~{res['ats']}%\n{res['path']}")
-    for k in ("flags", "gaps", "built"):
+    for k in ("knockouts", "built", "metrics", "gaps", "flags"):
         for x in res[k]:
             print(f"{k}: {x}")

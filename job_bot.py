@@ -655,8 +655,10 @@ def job_html(j):
     if rs:
         bits.append(f"<b style='color:#2e7d32'>Tailored resume attached ({html.escape(rs['track'])}): "
                     f"ATS ~{rs['ats']}% | {html.escape(rs['file'])}</b>")
-        for label, key, color in (("Flag", "flags", "#b00020"), ("Gap", "gaps", "#e65100"),
-                                  ("Built story, prep it", "built", "#6a1b9a")):
+        for label, key, color in (("Knockout", "knockouts", "#b00020"),
+                                  ("Built story, prep it", "built", "#6a1b9a"),
+                                  ("New metric, confirm it", "metrics", "#6a1b9a"),
+                                  ("Gap", "gaps", "#e65100"), ("Note", "flags", "#555")):
             for x in rs.get(key, [])[:4]:
                 bits.append(f"<span style='color:{color}'>{label}: {html.escape(x)}</span>")
     return "<p>" + "<br>".join(bits) + "</p>"
@@ -747,7 +749,7 @@ def add_resumes(jobs, health):
         try:
             r = make_resume(j)
             j["resume"] = {"ats": r["ats"], "track": r["track"], "file": r["path"].name,
-                           "gaps": r["gaps"], "built": r["built"], "flags": r["flags"]}
+                           **{k: r[k] for k in ("knockouts", "built", "metrics", "gaps", "flags")}}
             return r["path"]
         except Exception as e:  # a failed resume must never block the alert
             print(f"Resume failed for {j['company']} / {j['title']}: {e}")
