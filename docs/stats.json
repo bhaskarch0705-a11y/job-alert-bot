@@ -17,6 +17,18 @@
 "runs": 5,
 "tier1": 0,
 "tier2": 7
+},
+"2026-12-05": {
+"checked": 69,
+"drops": {
+"title": 69
+},
+"lower": 0,
+"reposts": 0,
+"resumes": 0,
+"runs": 1,
+"tier1": 0,
+"tier2": 0
 }
 },
 "feed_errors": [
@@ -28,6 +40,7 @@
 "USAA (workday:USAAJOBSWD): HTTP Error 429: Too Many Requests",
 "Mastercard (workday:CorporateCareers): HTTP Error 429: Too Many Requests",
 "PayPal (workday:jobs): HTTP Error 429: Too Many Requests",
+"Fiserv (workday:EXT): HTTP Error 429: Too Many Requests",
 "TransUnion (workday:TransUnion): HTTP Error 429: Too Many Requests",
 "Equifax (workday:External): HTTP Error 429: Too Many Requests",
 "Travelers (workday:External): HTTP Error 429: Too Many Requests",
@@ -36,7 +49,6 @@
 "Centene (workday:Centene_External): HTTP Error 429: Too Many Requests",
 "Elevance Health (workday:ANT): HTTP Error 429: Too Many Requests",
 "CVS Health / Aetna (workday:CVS_Health_Careers): HTTP Error 429: Too Many Requests",
-"Devoted Health (workday:Devoted): HTTP Error 429: Too Many Requests",
 "McKesson (workday:External_Careers): HTTP Error 429: Too Many Requests",
 "Labcorp (workday:External): HTTP Error 429: Too Many Requests",
 "Cardinal Health (workday:EXT): HTTP Error 429: Too Many Requests",
@@ -46,10 +58,10 @@
 "Wells Fargo (workday:WellsFargoJobs): HTTP Error 429: Too Many Requests",
 "U.S. Bank (workday:US_Bank_Careers): HTTP Error 429: Too Many Requests",
 "Citi (workday:2): HTTP Error 429: Too Many Requests",
-"Morgan Stanley (workday:External): HTTP Error 429: Too Many Requests",
 "Synchrony (workday:careers): HTTP Error 429: Too Many Requests",
 "Raymond James (workday:RaymondJamesCareers): HTTP Error 429: Too Many Requests",
 "T. Rowe Price (workday:TRowePrice): HTTP Error 429: Too Many Requests",
+"S&P Global (workday:SPGI_Careers): HTTP Error 429: Too Many Requests",
 "Freddie Mac (workday:External): HTTP Error 429: Too Many Requests",
 "The Hartford (workday:Careers_External): HTTP Error 429: Too Many Requests",
 "Prudential (workday:Careers): HTTP Error 429: Too Many Requests",
@@ -61,6 +73,7 @@
 "Pfizer (workday:PfizerCareers): HTTP Error 429: Too Many Requests",
 "Merck (workday:SearchJobs): HTTP Error 429: Too Many Requests",
 "Thermo Fisher (workday:ThermoFisherCareers): HTTP Error 429: Too Many Requests",
+"Salesforce (workday:External_Career_Site): HTTP Error 429: Too Many Requests",
 "NVIDIA (workday:NVIDIAExternalCareerSite): HTTP Error 429: Too Many Requests",
 "Adobe (workday:external_experienced): HTTP Error 429: Too Many Requests",
 "Intel (workday:External): HTTP Error 429: Too Many Requests",
@@ -72,9 +85,12 @@
 "BECU (workday:External): HTTP Error 429: Too Many Requests",
 "Prime Therapeutics (workday:PrimeTherapeuticsCareers): HTTP Error 429: Too Many Requests",
 "R1 RCM (workday:R1RCM): HTTP Error 429: Too Many Requests",
+"Evolent (workday:External): HTTP Error 429: Too Many Requests",
+"CareSource (workday:CareSource): HTTP Error 429: Too Many Requests",
 "Blue Cross Blue Shield of Louisiana (workday:external): HTTP Error 429: Too Many Requests",
 "Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
+"Kemper (workday:Kemper_Careers): HTTP Error 429: Too Many Requests",
 "Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-05T05:50:51+00:00"
+"updated": "2026-12-05T06:05:04+00:00"
 }
