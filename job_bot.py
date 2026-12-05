@@ -651,10 +651,18 @@ def job_html(j):
         bits.append(f"<span style='color:#1565c0'>{html.escape(j['h1b'])}</span>")
     if j.get("note"):
         bits.append(f"<b style='color:#e65100'>{html.escape(j['note'])}</b>")
+    rs = j.get("resume")
+    if rs:
+        bits.append(f"<b style='color:#2e7d32'>Tailored resume attached ({html.escape(rs['track'])}): "
+                    f"ATS ~{rs['ats']}% | {html.escape(rs['file'])}</b>")
+        for label, key, color in (("Flag", "flags", "#b00020"), ("Gap", "gaps", "#e65100"),
+                                  ("Built story, prep it", "built", "#6a1b9a")):
+            for x in rs.get(key, [])[:4]:
+                bits.append(f"<span style='color:{color}'>{label}: {html.escape(x)}</span>")
     return "<p>" + "<br>".join(bits) + "</p>"
 
 
-def send_email(subject, jobs, intro, extra_note="", low_jobs=None):
+def send_email(subject, jobs, intro, extra_note="", low_jobs=None, attachments=None):
     body = f"<p>{intro}</p>"
     for _, label in BANDS:
         group = [j for j in jobs if band(j["score"]) == label]
@@ -671,10 +679,13 @@ def send_email(subject, jobs, intro, extra_note="", low_jobs=None):
              "still confirm with the "
              "recruiter.</p>")
     best = max(j["score"] for j in (jobs or low_jobs))
-    deliver(f"[{band(best)}] {subject}", body)
+    deliver(f"[{band(best)}] {subject}", body, attachments)
 
 
-def deliver(subject, body):
+DOCX_TYPE = ("application", "vnd.openxmlformats-officedocument.wordprocessingml.document")
+
+
+def deliver(subject, body, attachments=None):
     user = os.environ["EMAIL_USER"]
     pwd = os.environ["EMAIL_APP_PASSWORD"]
     msg = EmailMessage()
@@ -683,6 +694,9 @@ def deliver(subject, body):
     msg["To"] = os.environ.get("EMAIL_TO", user)
     msg.set_content("Open this email in HTML view.")
     msg.add_alternative(body, subtype="html")
+    for path in attachments or []:
+        msg.add_attachment(Path(path).read_bytes(), maintype=DOCX_TYPE[0], subtype=DOCX_TYPE[1],
+                           filename=Path(path).name)
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
         s.login(user, pwd)
         s.send_message(msg)
@@ -709,6 +723,44 @@ def top(jobs, n):
 
 def short_names(jobs):
     return ", ".join(dict.fromkeys(j["company"] for j in jobs))[:100]
+
+# ---------- tailored resumes ----------
+
+def add_resumes(jobs, health):
+    """Build a tailored .docx for the strongest new matches. Returns attachment paths.
+    Off unless ANTHROPIC_API_KEY is set and config.json has "resume": {"enabled": true}."""
+    rc = CONFIG.get("resume", {})
+    if not (rc.get("enabled") and os.environ.get("ANTHROPIC_API_KEY")):
+        return []
+    if not (os.environ.get("RESUME_PROFILE") or (ROOT / "resume_profile.md").exists()):
+        print("Resume: RESUME_PROFILE secret is not set; skipping.")
+        return []
+    from resume_maker import make_resume
+    today = NOW.astimezone(LOCAL_TZ).date().isoformat()
+    made = health.setdefault("resumes_by_day", {})
+    left = int(rc.get("max_per_day", 15)) - made.get(today, 0)
+    pick = [j for j in sorted(jobs, key=lambda j: -j["score"])
+            if j["score"] >= int(rc.get("min_score", 90)) and j.get("text")]
+    pick = pick[:max(0, min(left, int(rc.get("max_per_run", 3))))]
+
+    def one(j):
+        try:
+            r = make_resume(j)
+            j["resume"] = {"ats": r["ats"], "track": r["track"], "file": r["path"].name,
+                           "gaps": r["gaps"], "built": r["built"], "flags": r["flags"]}
+            return r["path"]
+        except Exception as e:  # a failed resume must never block the alert
+            print(f"Resume failed for {j['company']} / {j['title']}: {e}")
+            return None
+
+    with ThreadPoolExecutor(3) as pool:
+        paths = [p for p in pool.map(one, pick) if p]
+    made[today] = made.get(today, 0) + len(paths)
+    for d in [d for d in made if d < (NOW - timedelta(days=7)).date().isoformat()]:
+        del made[d]
+    if pick:
+        print(f"Resume: built {len(paths)} of {len(pick)} tailored resume(s).")
+    return paths
 
 # ---------- weekly health report ----------
 
@@ -842,9 +894,12 @@ def main():
     digest = load_digest()
     if t1:
         send_now, overflow = top(t1, cap)
-        send_email(f"PRIORITY {len(t1)} new | top: {send_now[0]['company']} "
+        files = add_resumes(send_now, health)
+        tag = f" | {len(files)} resume(s)" if files else ""
+        send_email(f"PRIORITY {len(t1)} new{tag} | top: {send_now[0]['company']} "
                    f"[{send_now[0]['score']}] | {short_names(send_now)}",
-                   send_now, "New Tier 1 postings (your domain and your tools), best fit first:")
+                   send_now, "New Tier 1 postings (your domain and your tools), best fit first:",
+                   attachments=files)
         digest["pending"].extend(slim(overflow))
         print(f"Emailed {len(send_now)} tier 1 job(s); {len(overflow)} overflow to digest.")
     digest["pending"].extend(slim(t2))
@@ -878,7 +933,7 @@ def main():
     if health["week"] != week_key() and local.weekday() == 0 and local.hour >= 7:
         health_report(health, len(companies))
         print("Sent weekly health report.")
-        health = new_health()
+        health = {**new_health(), "resumes_by_day": health.get("resumes_by_day", {})}
     HEALTH_PATH.write_text(json.dumps(health, indent=0, sort_keys=True))
 
 

@@ -26,6 +26,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install resume builder
+        run: pip install -q python-docx
+
       - name: Check jobs every 10 minutes for about an hour
         env:
           EMAIL_USER: ${{ secrets.EMAIL_USER }}
@@ -33,6 +36,8 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RESUME_PROFILE: ${{ secrets.RESUME_PROFILE }}
           INTERVAL_MIN: "10"
           LOOP_MIN: "55"
         run: |
