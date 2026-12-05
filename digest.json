@@ -1,5 +1,28 @@
 {
-"pending": [],
+"pending": [
+{
+"id": "wd:thehartford:R2627890",
+"title": "Senior Business Systems & Data Analyst (Workday)",
+"url": "https://thehartford.wd5.myworkdayjobs.com/Careers_External/job/Hartford-CT/Senior-Business-Systems---Data-Analyst--Workday-_R2627890-1",
+"location": "Hartford, CT",
+"age": 2,
+"pay": "$112,800 \u2013 $169,200",
+"company": "The Hartford",
+"priority_company": true,
+"gem": false,
+"years": 3,
+"mode": "Hybrid",
+"note": "",
+"h1b": "H-1B: 44 data-role filings, 159 total (FY2026 Q1 to FY2026 Q4)",
+"match_label": "",
+"stack": 40,
+"score": 80,
+"tier": 2,
+"domain": "core",
+"tools": [],
+"why": "Domain +40 (domain company) | Top title +30 | Exp +10 (asks 3 yrs)"
+}
+],
 "pending_low": [],
 "last_slot": "2026-12-04-21"
 }
