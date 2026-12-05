@@ -31,7 +31,9 @@ from email.message import EmailMessage
 from pathlib import Path
 from urllib.parse import quote, urlencode
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.request import Request, urlopen, build_opener, HTTPCookieProcessor
+from http.cookiejar import CookieJar
+from urllib.parse import unquote
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).parent
@@ -388,6 +390,149 @@ def from_adzuna(c):
         }
 
 
+def fetch_text(url):
+    req = Request(url, headers={**HEADERS, "Accept": "text/html"})
+    with urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def portal_terms():
+    """Search terms for iCIMS and Taleo portals. Big hospital systems post far
+    more than a couple of pages of jobs a day, so a newest-first listing with
+    no keyword buries data roles under clinical posts."""
+    return (CONFIG.get("portal_search_terms")
+            or CONFIG.get("smartrecruiters_search_terms") or ["data"])
+
+
+def from_icims(c):
+    """iCIMS career portals (many hospital systems and insurers). Server-rendered
+    HTML listings, one keyword search per term. The listing snippet is only
+    part of the description, so the full text loads later via detail_url for
+    jobs that pass the cheap checks."""
+    host = c["host"]
+    seen_ids = set()
+    pages = int(CONFIG.get("icims_pages", 1))
+    for term in portal_terms():
+        for page in range(pages):
+            url = (f"https://{host}/jobs/search?ss=1&in_iframe=1"
+                   f"&searchKeyword={quote(term)}&pr={page}")
+            page_html = fetch_text(url)
+            cards = re.split(r"iCIMS_JobCardItem", page_html)[1:]
+            if not cards:
+                break
+            for card in cards:
+                m = re.search(r'href="([^"]*/jobs/(\d+)/[^"]*/job[^"]*)"', card)
+                t = re.search(r"<h3[^>]*>(.*?)</h3>", card, re.S)
+                if not m or not t or m.group(2) in seen_ids:
+                    continue
+                seen_ids.add(m.group(2))
+                d = re.search(r'class="col-xs-12 description">(.*?)</div>', card, re.S)
+                job_url = html.unescape(m.group(1)).split("?")[0]
+                yield {
+                    "id": f"ic:{host.split('.')[0]}:{m.group(2)}",
+                    "title": strip_html(t.group(1)),
+                    "url": job_url,
+                    "location": "",
+                    "age": None,
+                    "text": "",
+                    "pay": "",
+                    "detail_url": job_url + "?in_iframe=1",
+                    "_snippet": strip_html(d.group(1)) if d else "",
+                }
+    if not seen_ids:
+        print(f"warning: iCIMS {c['name']} ({host}) returned no jobs for any "
+              f"search term; check the host if this repeats")
+
+
+def taleo_location(raw):
+    """Taleo location cells are JSON-ish strings like '["Austin-TX","Remote"]'."""
+    try:
+        parsed = json.loads(raw)
+    except (ValueError, TypeError):
+        parsed = str(raw).strip('[]"')
+    if isinstance(parsed, list):
+        parsed = ", ".join(str(x) for x in parsed)
+    return strip_html(str(parsed))
+
+
+def from_taleo(c):
+    """Oracle Taleo Enterprise portals. Needs a session cookie from the search
+    page plus timezone headers, then a JSON POST per search term, newest
+    first."""
+    host, section, portal = c["host"], c["section"], c["portal"]
+    opener = build_opener(HTTPCookieProcessor(CookieJar()))
+    opener.open(Request(
+        f"https://{host}/careersection/{section}/jobsearch.ftl?lang=en",
+        headers=HEADERS), timeout=30).read()
+    headers = {**HEADERS, "Content-Type": "application/json",
+               "tz": "GMT-06:00", "tzname": "America/Chicago"}
+    pages = int(CONFIG.get("taleo_pages", 1))
+    seen = set()
+    for term in portal_terms():
+        body = {
+            "multilineEnabled": False,
+            "sortingSelection": {"sortBySelectionParam": "3",
+                                 "ascendingSortingOrder": "false"},
+            "fieldData": {"fields": {"KEYWORD": term, "LOCATION": ""},
+                          "valid": True},
+            "filterSelectionParam": {"searchFilterSelections": [
+                {"id": "POSTING_DATE", "selectedValues": []}]},
+            "advancedSearchFiltersSelectionParam": {"searchFilterSelections": [
+                {"id": "ORGANIZATION", "selectedValues": []},
+                {"id": "LOCATION", "selectedValues": []},
+                {"id": "JOB_FIELD", "selectedValues": []}]},
+            "pageNo": 1,
+        }
+        for page in range(1, pages + 1):
+            body["pageNo"] = page
+            req = Request(
+                f"https://{host}/careersection/rest/jobboard/searchjobs"
+                f"?lang=en&portal={portal}",
+                data=json.dumps(body).encode(), headers=headers)
+            with opener.open(req, timeout=30) as r:
+                data = json.loads(r.read().decode("utf-8", "replace"))
+            reqs = data.get("requisitionList") or []
+            if not reqs:
+                break
+            for r in reqs:
+                contest = r.get("contestNo") or r.get("jobId")
+                if not contest or str(contest) in seen:
+                    continue
+                contest = str(contest)
+                seen.add(contest)
+                cols = r.get("column") or []
+                ti = r.get("linkedColumn", 0)
+                title = cols[ti] if ti < len(cols) else ""
+                loc = ""
+                for li in r.get("locationsColumns") or []:
+                    if li < len(cols):
+                        loc = taleo_location(cols[li])
+                        break
+                age = None
+                for col in cols:
+                    try:
+                        dt = datetime.strptime(str(col).strip(), "%b %d, %Y")
+                        age = (NOW - dt.replace(tzinfo=timezone.utc)).days
+                        break
+                    except (ValueError, TypeError):
+                        continue
+                job_url = (f"https://{host}/careersection/{section}"
+                           f"/jobdetail.ftl?job={quote(contest)}&lang=en")
+                yield {
+                    "id": f"ta:{host.split('.')[0]}:{contest}",
+                    "title": strip_html(title),
+                    "url": job_url,
+                    "location": loc,
+                    "age": age,
+                    "text": "",
+                    "pay": "",
+                    "detail_url": job_url,
+                }
+    if not seen:
+        print(f"warning: Taleo {c['name']} ({host}) returned no jobs for any "
+              f"search term; check section and portal if this repeats")
+
+
 SOURCES = {
     "adzuna": from_adzuna,
     "oracle": from_oracle,
@@ -396,6 +541,8 @@ SOURCES = {
     "ashby": from_ashby,
     "workday": from_workday,
     "smartrecruiters": from_smartrecruiters,
+    "icims": from_icims,
+    "taleo": from_taleo,
 }
 
 
@@ -415,6 +562,14 @@ def load_detail(job):
         return
     for attempt in range(2):
         try:
+            if "icims.com" in job["detail_url"] or "taleo.net" in job["detail_url"]:
+                page = fetch_text(job["detail_url"])
+                if "taleo.net" in job["detail_url"]:
+                    # Taleo keeps the description URL-encoded in a hidden
+                    # field that its JavaScript renders, so decode it first.
+                    page = unquote(page)
+                job["text"] = strip_html(page) or job.get("_snippet", "")
+                return
             if "smartrecruiters.com" in job["detail_url"]:
                 d = fetch_json(job["detail_url"])
                 sections = ((d.get("jobAd") or {}).get("sections") or {}).values()
@@ -430,7 +585,7 @@ def load_detail(job):
                 job["url"] = info["externalUrl"]
             return
         except Exception:
-            job["text"] = ""
+            job["text"] = job.get("_snippet", "")
             time.sleep(2)
 
 # ---------- filtering and scoring ----------
@@ -783,7 +938,7 @@ def deliver(subject, body, attachments=None):
 
 def slim(jobs):
     """Drop the long description before saving jobs that wait for the digest."""
-    return [{k: v for k, v in j.items() if k not in ("text", "detail_url")} for j in jobs]
+    return [{k: v for k, v in j.items() if k not in ("text", "detail_url", "_snippet")} for j in jobs]
 
 
 def top(jobs, n):
