@@ -308,19 +308,23 @@ SKIPPED = set()  # feeds that skipped this run on purpose (Adzuna quota slots)
 
 def from_adzuna(c):
     """Adzuna job search API: new postings from thousands of US employers in one feed.
-    The free key has a small monthly quota (about 1,000 calls), so Adzuna is only
-    called once every every_hours hours between start_hour and end_hour (local)."""
+    The free key has a small monthly quota, so Adzuna is only called at the
+    local times in times_local (twice a day by default)."""
     app_id, app_key = os.environ.get("ADZUNA_APP_ID"), os.environ.get("ADZUNA_APP_KEY")
     if not (app_id and app_key):
         raise RuntimeError("ADZUNA_APP_ID / ADZUNA_APP_KEY secrets are not set")
     local = NOW.astimezone(LOCAL_TZ)
-    if not (int(c.get("start_hour", 6)) <= local.hour <= int(c.get("end_hour", 22))):
-        SKIPPED.add(c["name"])  # not its time slot: not an empty feed
+    # Called only at the times in "times_local" (default 8 AM and 4 PM): the run
+    # after each time makes the call, every other run skips on purpose.
+    times = sorted(int(h) for h in c.get("times_local", [8, 16]))
+    past = [h for h in times if h <= local.hour]
+    if not past:
+        SKIPPED.add(c["name"])  # before the first call time today
         return
-    slot = f"{local.date().isoformat()}-{local.hour // int(c.get('every_hours', 2))}"
+    slot = f"{local.date().isoformat()}-{past[-1]:02d}"
     state = json.loads(ADZUNA_PATH.read_text()) if ADZUNA_PATH.exists() else {}
     if state.get("last_slot") == slot:
-        SKIPPED.add(c["name"])  # already called in this 2-hour slot
+        SKIPPED.add(c["name"])  # already called for this time today
         return
     queries = c.get("queries", ["data engineer", "data analyst", "business intelligence"])
     found = {}
@@ -710,7 +714,7 @@ def job_html(j):
     return "<p>" + "<br>".join(bits) + "</p>"
 
 
-def send_email(subject, jobs, intro, extra_note="", low_jobs=None, attachments=None):
+def send_email(subject, jobs, intro, extra_note="", low_jobs=None, attachments=None, tag=None):
     body = f"<p>{intro}</p>"
     for _, label in BANDS:
         group = [j for j in jobs if band(j["score"]) == label]
@@ -727,7 +731,7 @@ def send_email(subject, jobs, intro, extra_note="", low_jobs=None, attachments=N
              "still confirm with the "
              "recruiter.</p>")
     best = max(j["score"] for j in (jobs or low_jobs))
-    deliver(f"[{band(best)}] {subject}", body, attachments)
+    deliver(f"[{tag or band(best)}] {subject}", body, attachments)
 
 
 DOCX_TYPE = ("application", "vnd.openxmlformats-officedocument.wordprocessingml.document")
@@ -985,9 +989,13 @@ def main():
             this_run.add(k)
             kept.append(j)
         matches = kept
-    t1 = [j for j in matches if j["tier"] == 1]
-    t2 = [j for j in matches if j["tier"] == 2]
-    t3 = [j for j in matches if j["tier"] == 3]
+    # Adzuna jobs (short snippets, many staffing firms) get their own email twice a
+    # day and stay out of PRIORITY alerts and digests.
+    az = [j for j in matches if j["id"].startswith("az:")]
+    main_matches = [j for j in matches if not j["id"].startswith("az:")]
+    t1 = [j for j in main_matches if j["tier"] == 1]
+    t2 = [j for j in main_matches if j["tier"] == 2]
+    t3 = [j for j in main_matches if j["tier"] == 3]
     dropped = sum(1 for _, why in verdicts if why.startswith("low fit"))
     drops = {}
     for _, why in verdicts:
@@ -1015,6 +1023,15 @@ def main():
             continue  # description failed to load: check it again next round
         seen[j["id"]] = today
         seen[title_key(j)] = today
+
+    if az and mode != "--dry-run":
+        az_now, az_rest = top(az, int(CONFIG.get("max_adzuna_per_email", 40)))
+        note = f"+{len(az_rest)} more not shown." if az_rest else ""
+        send_email(f"{len(az)} new job(s) | {short_names(az_now)}", az_now,
+                   "New jobs from Adzuna (many employers, short job snippets: sponsorship and "
+                   "years could not be checked, so read the posting), best fit first:", note,
+                   tag="Adzuna")
+        print(f"Emailed {len(az_now)} Adzuna job(s).")
 
     digest = load_digest()
     if t1:
