@@ -27,7 +27,7 @@
 "lower": 0,
 "reposts": 1,
 "resumes": 0,
-"runs": 24,
+"runs": 25,
 "tier1": 1,
 "tier2": 5
 }
@@ -53,7 +53,6 @@
 "The Hartford (workday:Careers_External): HTTP Error 429: Too Many Requests",
 "Guardian Life (workday:Guardian-Life-Careers): HTTP Error 429: Too Many Requests",
 "Highmark Health (workday:highmark): HTTP Error 429: Too Many Requests",
-"Medtronic (workday:MedtronicCareers): HTTP Error 429: Too Many Requests",
 "Merck (workday:SearchJobs): HTTP Error 429: Too Many Requests",
 "Adobe (workday:external_experienced): HTTP Error 429: Too Many Requests",
 "Zillow (workday:Zillow_Group_External): HTTP Error 429: Too Many Requests",
@@ -64,5 +63,5 @@
 "Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
 "Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-05T12:19:30+00:00"
+"updated": "2026-12-05T12:31:01+00:00"
 }
