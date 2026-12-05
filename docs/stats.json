@@ -13,7 +13,7 @@
 "tier2": 0
 },
 "2026-12-05": {
-"checked": 7538,
+"checked": 7597,
 "drops": {
 "asks too many years": 1,
 "location": 3,
@@ -22,14 +22,14 @@
 "no sponsorship": 10,
 "old posting": 65,
 "seniority": 40,
-"title": 7376
+"title": 7433
 },
 "lower": 13,
-"reposts": 9,
+"reposts": 10,
 "resumes": 0,
-"runs": 39,
+"runs": 40,
 "tier1": 2,
-"tier2": 11
+"tier2": 12
 }
 },
 "feed_errors": [
@@ -45,22 +45,18 @@
 "Devoted Health (workday:Devoted): HTTP Error 429: Too Many Requests",
 "Labcorp (workday:External): HTTP Error 429: Too Many Requests",
 "Fifth Third Bank (workday:53careers): HTTP Error 429: Too Many Requests",
-"Unum (workday:External): HTTP Error 429: Too Many Requests",
 "U.S. Bank (workday:US_Bank_Careers): HTTP Error 429: Too Many Requests",
 "Morgan Stanley (workday:External): HTTP Error 429: Too Many Requests",
-"Raymond James (workday:RaymondJamesCareers): HTTP Error 429: Too Many Requests",
 "S&P Global (workday:SPGI_Careers): HTTP Error 429: Too Many Requests",
 "The Hartford (workday:Careers_External): HTTP Error 429: Too Many Requests",
 "Guardian Life (workday:Guardian-Life-Careers): HTTP Error 429: Too Many Requests",
-"Highmark Health (workday:highmark): HTTP Error 429: Too Many Requests",
-"Medtronic (workday:MedtronicCareers): HTTP Error 429: Too Many Requests",
-"Merck (workday:SearchJobs): HTTP Error 429: Too Many Requests",
-"Adobe (workday:external_experienced): HTTP Error 429: Too Many Requests",
 "Zillow (workday:Zillow_Group_External): HTTP Error 429: Too Many Requests",
 "KeyBank (workday:External_Career_Site): HTTP Error 429: Too Many Requests",
+"Prime Therapeutics (workday:PrimeTherapeuticsCareers): HTTP Error 429: Too Many Requests",
 "R1 RCM (workday:R1RCM): HTTP Error 429: Too Many Requests",
 "CareSource (workday:CareSource): HTTP Error 429: Too Many Requests",
+"Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
 "Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-05T15:38:31+00:00"
+"updated": "2026-12-05T15:50:12+00:00"
 }
