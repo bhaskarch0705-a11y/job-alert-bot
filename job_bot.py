@@ -549,8 +549,23 @@ def score_job(job):
     job["h1b"] = h1b_label(job["company"])
     # Tier 1: your domain, or a top title (data engineer / data analyst / analytics engineer)
     # anywhere, as long as the tools match and the score clears the bar.
+    # Skills path: a strong stack match (tools + title + experience, domain ignored)
+    # also goes to Tier 1, with a label saying what is different about it.
+    stack = tpts + tl + epts
+    sp = S.get("stack_path", {})
+    stack_match = tpts >= sp.get("min_tool_points", 25) and stack >= sp.get("min_stack_score", 50)
+    labels = []
+    if stack_match and not top_title:
+        labels.append("different title")
+    if stack_match and domain != "core":
+        labels.append("outside your domains")
+    job["match_label"] = ("Good stack match, " + " and ".join(labels)) if labels else ""
+    job["stack"] = stack
     if (domain == "core" or top_title) and tpts >= S["tier1_min_tool_points"] and score >= S["tier1_min_score"]:
         tier = 1
+    elif stack_match:
+        tier = 1
+        why.append(f"Stack match {stack}/70")
     elif score >= S["tier2_min_score"]:
         tier = 2
     else:
@@ -647,6 +662,8 @@ def job_html(j):
             + (f" | Posted {age_text(j.get('age'))}" if j.get("age") is not None else "")
             + (f" | Pay: {html.escape(j['pay'])}" if j.get("pay") else ""),
             f"<span style='color:#777'>{html.escape(j['why'])}</span>"]
+    if j.get("match_label") and j.get("tier") == 1:
+        bits.append(f"<b style='color:#1565c0'>{html.escape(j['match_label'])}</b>")
     if j.get("h1b"):
         bits.append(f"<span style='color:#1565c0'>{html.escape(j['h1b'])}</span>")
     if j.get("note"):
@@ -738,11 +755,15 @@ def add_resumes(jobs, health):
         print("Resume: RESUME_PROFILE secret is not set; skipping.")
         return []
     from resume_maker import make_resume
+    start, end = rc.get("hours_local", [7, 19])
+    if not (start <= NOW.astimezone(LOCAL_TZ).hour < end):
+        return []  # resumes only during the day; alerts still go out
     today = NOW.astimezone(LOCAL_TZ).date().isoformat()
     made = health.setdefault("resumes_by_day", {})
     left = int(rc.get("max_per_day", 15)) - made.get(today, 0)
     pick = [j for j in sorted(jobs, key=lambda j: -j["score"])
-            if j["score"] >= int(rc.get("min_score", 90)) and j.get("text")
+            if (j["score"] >= int(rc.get("min_score", 90))
+                or j.get("stack", 0) >= int(rc.get("min_stack_score", 60))) and j.get("text")
             and not (rc.get("skip_adzuna", True) and j["id"].startswith("az:"))]
     pick = pick[:max(0, min(left, int(rc.get("max_per_run", 3))))]
 
@@ -787,6 +808,15 @@ def bump(d, k, n=1):
     d[k] = d.get(k, 0) + n
 
 
+def drop_reason(why):
+    """Group check_job reasons: 'asks 8+ years' -> 'asks too many years', etc."""
+    if why.startswith("asks"):
+        return "asks too many years"
+    if why.startswith("low fit"):
+        return "low fit"
+    return why.split(":")[0]
+
+
 def health_report(h, n_companies):
     runs = max(h["runs"], 1)
     top_cos = sorted(h["alerts"].items(), key=lambda kv: -kv[1])[:15]
@@ -802,6 +832,9 @@ def health_report(h, n_companies):
             f"{h['reposts']} reposts skipped.</p>")
     body += "<h4>Most matches by company</h4>"
     body += li(f"{c}: {n}" for c, n in top_cos) if top_cos else "<p>None.</p>"
+    if h.get("drops"):
+        body += "<h4>Why new jobs were dropped</h4>"
+        body += li(f"{k}: {v}" for k, v in sorted(h["drops"].items(), key=lambda kv: -kv[1]))
     body += "<h4>Feeds that failed</h4>"
     body += (li(f"{c}: failed {n} of {h['runs']} runs" for c, n in broken) if broken
              else "<p>None. Every feed worked on every run.</p>")
@@ -873,10 +906,16 @@ def main():
     t2 = [j for j in matches if j["tier"] == 2]
     t3 = [j for j in matches if j["tier"] == 3]
     dropped = sum(1 for _, why in verdicts if why.startswith("low fit"))
+    drops = {}
+    for _, why in verdicts:
+        if why != "ok":
+            bump(drops, drop_reason(why))
 
     print(f"Fetched {len(all_jobs)} jobs from {len(companies) - len(errors)} companies; "
           f"checked {len(to_check)} unseen; tier 1: {len(t1)}, tier 2: {len(t2)}, lower fit: {len(t3)}, "
           f"dropped as low fit: {dropped}, reposts skipped: {reposts}.")
+    if drops:
+        print("Dropped by filter: " + ", ".join(f"{k} {v}" for k, v in sorted(drops.items(), key=lambda kv: -kv[1])))
     for e in errors:
         print("Feed error:", e)
 
@@ -930,6 +969,8 @@ def main():
     health["tier2"] += len(t2)
     health["lower"] += len(t3)
     health["reposts"] += reposts
+    for k, v in drops.items():
+        bump(health.setdefault("drops", {}), k, v)
     for j in matches:
         bump(health["alerts"], j["company"])
     local = NOW.astimezone(LOCAL_TZ)
