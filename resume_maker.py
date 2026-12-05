@@ -64,7 +64,7 @@ CONTENT:
 - One primary tool per role for transformation, orchestration and warehouse unless the second has
   a clearly different job. Tech line under each role lists only tools its bullets discuss.
 - Tool dates: Microsoft Fabric and LangGraph at Capital One only; Claude API, Snowpark, GitHub
-  Copilot at Capital One or late Humana only. Never Informatica. No tool before it existed.
+  Copilot at Capital One or late Humana only. No tool before it existed.
 - Never claim behavior a platform does automatically; claim only the levers actually controlled.
 - Metrics: one or two believable numbers per role, at least 5 total, only modest round figures.
   No suspiciously precise numbers.
