@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Bot Dashboard</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f6f6f4; --surface-1: #ffffff; --border: #e4e4e0; --grid: #ececea;
+  --text-primary: #191919; --text-secondary: #666666; --link: #1f6fd1;
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
+  --chip: #eef3fb; --chip-text: #1c4f8f; --warn: #b4540a; --good: #1d7a2e;
+}
+@media (prefers-color-scheme: dark) {
+  .viz-root {
+    color-scheme: dark;
+    --page: #111111; --surface-1: #191919; --border: #2c2c2c; --grid: #262626;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --link: #6aa9f5;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
+    --chip: #1d2a3b; --chip-text: #9cc4f5; --warn: #f0a35a; --good: #5fcf72;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--page); color: var(--text-primary); min-height: 100vh;
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 20px 16px 48px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 15px; margin: 0 0 12px; }
+.muted { color: var(--text-secondary); font-size: 13px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.tile, .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; }
+.tile { padding: 12px 14px; }
+.tile .n { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tile .l { color: var(--text-secondary); font-size: 12.5px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+@media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+.card { padding: 14px 16px; position: relative; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-secondary); margin: -4px 0 8px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+svg text { fill: var(--text-secondary); font-size: 11px; }
+.tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; font-size: 12.5px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none; z-index: 10; max-width: 260px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.filters input[type=search], .filters select { padding: 6px 8px; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--surface-1); color: var(--text-primary); font: inherit; }
+.filters input[type=search] { min-width: 220px; flex: 1; }
+.filters label { font-size: 13px; color: var(--text-secondary); white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 600; cursor: pointer; user-select: none; white-space: nowrap; position: sticky; top: 0; background: var(--surface-1); }
+th.sorted::after { content: " \25BE"; }
+th.sorted.asc::after { content: " \25B4"; }
+td.num { font-variant-numeric: tabular-nums; text-align: right; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.chip { display: inline-block; background: var(--chip); color: var(--chip-text); border-radius: 999px; padding: 1px 8px; font-size: 11.5px; margin-top: 3px; }
+.tier { font-weight: 650; }
+.note { color: var(--warn); font-size: 12px; }
+.ats { color: var(--good); font-weight: 600; }
+.tablewrap { max-height: 70vh; overflow: auto; }
+.empty { color: var(--text-secondary); padding: 24px 0; text-align: center; }
+ul.errs { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <header>
+    <h1>Job Bot Dashboard</h1>
+    <span class="muted" id="updated">Loading...</span>
+  </header>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>New matches per day (last 14 days)</h2>
+      <div class="legend">
+        <span><i style="background:var(--series-1)"></i>Tier 1 (instant alert)</span>
+        <span><i style="background:var(--series-2)"></i>Tier 2 (digest)</span>
+        <span><i style="background:var(--series-3)"></i>Lower fit</span>
+      </div>
+      <div id="perDay"></div>
+    </div>
+    <div class="card">
+      <h2>Why new jobs were dropped (last 7 days)</h2>
+      <div id="drops"></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Top companies (last 14 days)</h2>
+      <div id="companies"></div>
+    </div>
+    <div class="card">
+      <h2>How Tier 1 jobs matched (last 14 days)</h2>
+      <div id="matchType"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <h2>Matched jobs</h2>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Search title, company, tools, location">
+      <select id="fTier"><option value="">All tiers</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Lower fit</option></select>
+      <select id="fDays"><option value="1">Today</option><option value="3">3 days</option><option value="7" selected>7 days</option><option value="14">14 days</option><option value="45">45 days</option></select>
+      <select id="fMode"><option value="">Any work mode</option><option>Remote</option><option>Hybrid</option><option>On-site</option></select>
+      <label><input type="checkbox" id="fNoAz" checked> Hide Adzuna</label>
+      <label><input type="checkbox" id="fResume"> Resume only</label>
+      <span class="muted" id="count"></span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th data-k="score" class="sorted">Score</th>
+          <th data-k="tier">Tier</th>
+          <th data-k="title">Job</th>
+          <th data-k="company">Company</th>
+          <th data-k="mode">Where</th>
+          <th data-k="source">Source</th>
+          <th data-k="found">Found</th>
+          <th data-k="resume_ats">Resume</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" id="errCard" style="display:none">
+    <h2>Feeds that failed on the last run</h2>
+    <ul class="errs" id="errs"></ul>
+  </div>
+  <p class="muted">Updates every time the bot runs (every 10 minutes). This page refreshes itself every 5 minutes. Resume cost estimate uses about $0.06 per resume.</p>
+</div>
+<div class="tip" id="tip"></div>
+</div>
+
+<script>
+const TZ = "America/Chicago";
+const dayFmt = new Intl.DateTimeFormat("en-CA", { timeZone: TZ });
+const timeFmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const shortDay = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
+const localDay = iso => dayFmt.format(new Date(iso));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const tip = document.getElementById("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; moveTip(e); }
+function moveTip(e) {
+  const x = Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+  const y = Math.min(e.clientY + 14, window.innerHeight - tip.offsetHeight - 8);
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+function bindTips(root) {
+  root.querySelectorAll("[data-tip]").forEach(el => {
+    el.addEventListener("mouseenter", e => showTip(e, el.getAttribute("data-tip")));
+    el.addEventListener("mousemove", moveTip);
+    el.addEventListener("mouseleave", hideTip);
+  });
+}
+function lastDays(n) {
+  const out = [], today = new Date(localDay(new Date().toISOString()) + "T12:00:00Z");
+  for (let i = n - 1; i >= 0; i--) out.push(new Date(today - i * 864e5).toISOString().slice(0, 10));
+  return out;
+}
+
+let MATCHES = [], STATS = { days: {} }, sortKey = "score", sortAsc = false;
+
+async function load() {
+  const bust = "?t=" + Date.now();
+  try {
+    const [m, s] = await Promise.all([
+      fetch("matches.json" + bust).then(r => r.ok ? r.json() : []),
+      fetch("stats.json" + bust).then(r => r.ok ? r.json() : { days: {} }).catch(() => ({ days: {} })),
+    ]);
+    MATCHES = m; STATS = s || { days: {} };
+  } catch (e) {
+    document.getElementById("updated").textContent = "Could not load data: " + e;
+    return;
+  }
+  const last = STATS.updated || (MATCHES.length ? MATCHES[MATCHES.length - 1].found : null);
+  document.getElementById("updated").textContent = last ? "Last bot run: " + timeFmt.format(new Date(last)) : "No runs logged yet";
+  renderAll();
+}
+
+function renderAll() { renderTiles(); renderPerDay(); renderDrops(); renderCompanies(); renderMatchType(); renderTable(); renderErrors(); }
+
+function renderTiles() {
+  const today = localDay(new Date().toISOString()), week = new Set(lastDays(7));
+  const t = MATCHES.filter(j => localDay(j.found) === today), w = MATCHES.filter(j => week.has(localDay(j.found)));
+  const sd = STATS.days || {};
+  const resToday = (sd[today] || {}).resumes || 0;
+  const resWeek = [...week].reduce((a, d) => a + ((sd[d] || {}).resumes || 0), 0);
+  const tiles = [
+    [t.length, "New matches today"],
+    [t.filter(j => j.tier === 1).length, "Tier 1 today"],
+    [resToday, "Resumes today (~$" + (resToday * 0.06).toFixed(2) + ")"],
+    [w.length, "Matches, last 7 days"],
+    [w.filter(j => j.tier === 1).length, "Tier 1, last 7 days"],
+    [resWeek, "Resumes, last 7 days (~$" + (resWeek * 0.06).toFixed(2) + ")"],
+  ];
+  document.getElementById("tiles").innerHTML = tiles.map(([n, l]) => `<div class="tile"><div class="n">${n}</div><div class="l">${esc(l)}</div></div>`).join("");
+}
+
+function renderPerDay() {
+  const days = lastDays(14), counts = Object.fromEntries(days.map(d => [d, [0, 0, 0]]));
+  MATCHES.forEach(j => { const d = localDay(j.found); if (counts[d]) counts[d][Math.min(j.tier, 3) - 1]++; });
+  const W = 520, H = 200, padL = 28, padB = 22, padT = 8, plotH = H - padB - padT;
+  const max = Math.max(4, ...days.map(d => counts[d].reduce((a, b) => a + b, 0)));
+  const step = Math.ceil(max / 4), top = step * 4;
+  const bw = (W - padL) / days.length, barW = Math.max(6, bw - 8);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Matches per day by tier">`;
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + plotH - (i * step / top) * plotH;
+    svg += `<line x1="${padL}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${padL - 6}" y="${y + 4}" text-anchor="end">${i * step}</text>`;
+  }
+  const cols = ["var(--series-1)", "var(--series-2)", "var(--series-3)"], names = ["Tier 1", "Tier 2", "Lower fit"];
+  days.forEach((d, i) => {
+    const x = padL + i * bw + (bw - barW) / 2, c = counts[d], total = c[0] + c[1] + c[2];
+    let y = padT + plotH;
+    const label = shortDay.format(new Date(d + "T12:00:00Z"));
+    const tipHtml = `<b>${label}</b><br>Tier 1: ${c[0]}<br>Tier 2: ${c[1]}<br>Lower fit: ${c[2]}<br>Total: ${total}`;
+    c.forEach((v, k) => {
+      if (!v) return;
+      const h = (v / top) * plotH, gap = y < padT + plotH ? 2 : 0;
+      y -= h;
+      svg += `<rect x="${x}" y="${y}" width="${barW}" height="${Math.max(1, h - gap)}" rx="${k === 2 || !c.slice(k + 1).some(Boolean) ? 3 : 0}" fill="${cols[k]}"/>`;
+    });
+    svg += `<rect x="${padL + i * bw}" y="${padT}" width="${bw}" height="${plotH}" fill="transparent" data-tip="${esc(tipHtml)}"/>`;
+    if (i % 2 === days.length % 2 || days.length <= 7) svg += `<text x="${padL + i * bw + bw / 2}" y="${H - 6}" text-anchor="middle">${label}</text>`;
+  });
+  svg += "</svg>";
+  const el = document.getElementById("perDay"); el.innerHTML = svg; bindTips(el);
+}
+
+function hbars(elId, rows, emptyText, nameCol = "minmax(90px,38%)") {
+  const el = document.getElementById(elId);
+  if (!rows.length) { el.innerHTML = `<div class="empty">${esc(emptyText)}</div>`; return; }
+  const max = Math.max(...rows.map(r => r[1]));
+  el.innerHTML = rows.map(([name, v, extra]) => `
+    <div data-tip="${esc(`<b>${esc(name)}</b><br>${v}${extra ? "<br>" + extra : ""}`)}" style="display:grid;grid-template-columns:${nameCol} 1fr 36px;gap:8px;align-items:center;margin:5px 0;font-size:12.5px">
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name)}</span>
+      <span style="background:var(--grid);border-radius:4px;height:12px"><span style="display:block;height:12px;border-radius:4px;background:var(--series-1);width:${Math.max(2, v / max * 100)}%"></span></span>
+      <span class="num" style="text-align:right;font-variant-numeric:tabular-nums">${v}</span>
+    </div>`).join("");
+  bindTips(el);
+}
+
+function renderDrops() {
+  const days = new Set(lastDays(7)), sum = {};
+  Object.entries(STATS.days || {}).forEach(([d, v]) => { if (days.has(d)) Object.entries(v.drops || {}).forEach(([k, n]) => sum[k] = (sum[k] || 0) + n); });
+  const names = { title: "Title not in your list", seniority: "Senior / lead / manager title", "old posting": "Posted over 2 days ago",
+    location: "Outside the US", "no sponsorship": "Says no sponsorship", "asks too many years": "Asks over 6 years",
+    "low fit": "Low fit score", "no description": "Description did not load (retried)" };
+  hbars("drops", Object.entries(sum).sort((a, b) => b[1] - a[1]).map(([k, v]) => [names[k] || k, v]),
+    "No drop counts yet. They start with the next bot run.");
+}
+
+function renderCompanies() {
+  const days = new Set(lastDays(14)), c = {};
+  MATCHES.forEach(j => { if (days.has(localDay(j.found))) { const x = c[j.company] ||= [0, 0]; x[0]++; if (j.tier === 1) x[1]++; } });
+  hbars("companies", Object.entries(c).sort((a, b) => b[1][0] - a[1][0]).slice(0, 10).map(([k, v]) => [k, v[0], `Tier 1: ${v[1]}`]), "No matches yet.");
+}
+
+function renderMatchType() {
+  const days = new Set(lastDays(14)), c = {};
+  MATCHES.filter(j => j.tier === 1 && days.has(localDay(j.found))).forEach(j => {
+    const k = j.label ? j.label : j.domain === "core" ? "Your domain + your tools" : "Top title + your tools";
+    c[k] = (c[k] || 0) + 1;
+  });
+  hbars("matchType", Object.entries(c).sort((a, b) => b[1] - a[1]), "No Tier 1 matches logged yet.", "minmax(120px,62%)");
+}
+
+function filtered() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const tier = document.getElementById("fTier").value, mode = document.getElementById("fMode").value;
+  const days = new Set(lastDays(+document.getElementById("fDays").value));
+  const noAz = document.getElementById("fNoAz").checked, res = document.getElementById("fResume").checked;
+  return MATCHES.filter(j => days.has(localDay(j.found))
+    && (!tier || String(Math.min(j.tier, 3)) === tier) && (!mode || j.mode === mode)
+    && (!noAz || j.source !== "Adzuna") && (!res || j.resume_ats != null)
+    && (!q || [j.title, j.company, j.location, (j.tools || []).join(" "), j.label].join(" ").toLowerCase().includes(q)));
+}
+
+function renderTable() {
+  const rows = filtered().sort((a, b) => {
+    let x = a[sortKey], y = b[sortKey];
+    if (x == null) x = sortAsc ? Infinity : -Infinity; if (y == null) y = sortAsc ? Infinity : -Infinity;
+    const r = typeof x === "string" ? x.localeCompare(y) : x - y;
+    return sortAsc ? r : -r;
+  });
+  document.getElementById("count").textContent = rows.length + " job" + (rows.length === 1 ? "" : "s");
+  document.querySelectorAll("th").forEach(th => { th.classList.toggle("sorted", th.dataset.k === sortKey); th.classList.toggle("asc", th.dataset.k === sortKey && sortAsc); });
+  const tierName = t => t === 1 ? "Tier 1" : t === 2 ? "Tier 2" : "Lower";
+  document.getElementById("rows").innerHTML = rows.length ? rows.map(j => `<tr>
+      <td class="num">${j.score}</td>
+      <td class="tier">${tierName(j.tier)}</td>
+      <td><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>
+        ${j.label ? `<br><span class="chip">${esc(j.label)}</span>` : ""}
+        ${(j.tools || []).length ? `<div class="muted">${esc(j.tools.slice(0, 6).join(", "))}</div>` : ""}
+        ${j.note ? `<div class="note">${esc(j.note)}</div>` : ""}</td>
+      <td>${esc(j.company)}${j.h1b ? `<div class="muted">${esc(j.h1b)}</div>` : ""}</td>
+      <td>${esc(j.mode || "")}<div class="muted">${esc(j.location || "")}</div>${j.pay ? `<div class="muted">${esc(j.pay)}</div>` : ""}</td>
+      <td>${esc(j.source)}</td>
+      <td style="white-space:nowrap">${timeFmt.format(new Date(j.found))}</td>
+      <td>${j.resume_ats != null ? `<span class="ats">ATS ~${j.resume_ats}%</span><div class="muted">in your email</div>` : ""}</td>
+    </tr>`).join("") : `<tr><td colspan="8" class="empty">No jobs match these filters.</td></tr>`;
+}
+
+function renderErrors() {
+  const e = STATS.feed_errors || [];
+  document.getElementById("errCard").style.display = e.length ? "" : "none";
+  document.getElementById("errs").innerHTML = e.map(x => `<li>${esc(x)}</li>`).join("");
+}
+
+document.querySelectorAll("th").forEach(th => th.addEventListener("click", () => {
+  if (sortKey === th.dataset.k) sortAsc = !sortAsc; else { sortKey = th.dataset.k; sortAsc = ["title", "company", "source", "mode"].includes(sortKey); }
+  renderTable();
+}));
+["q", "fTier", "fDays", "fMode", "fNoAz", "fResume"].forEach(id => document.getElementById(id).addEventListener("input", renderTable));
+load();
+setInterval(load, 5 * 60 * 1000);
+</script>
+</body>
+</html>

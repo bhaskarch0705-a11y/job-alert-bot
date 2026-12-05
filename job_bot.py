@@ -42,6 +42,9 @@ DIGEST_PATH = ROOT / "digest.json"
 HEALTH_PATH = ROOT / "health.json"
 H1B_PATH = ROOT / "h1b.json"
 ADZUNA_PATH = ROOT / "adzuna.json"
+DOCS = ROOT / "docs"
+MATCHES_PATH = DOCS / "matches.json"
+STATS_PATH = DOCS / "stats.json"
 H1B = json.loads(H1B_PATH.read_text()) if H1B_PATH.exists() else {}
 HEADERS = {"User-Agent": "Mozilla/5.0 (personal job alert bot)", "Accept": "application/json"}
 WORKERS = 12
@@ -786,6 +789,60 @@ def add_resumes(jobs, health):
         print(f"Resume: built {len(paths)} of {len(pick)} tailored resume(s).")
     return paths
 
+# ---------- dashboard data (served by GitHub Pages from docs/) ----------
+
+SOURCE_NAMES = {"gh": "Greenhouse", "lv": "Lever", "ab": "Ashby", "wd": "Workday", "or": "Oracle",
+                "sr": "SmartRecruiters", "az": "Adzuna"}
+
+
+def record_dashboard(matches, drops, n_checked, reposts, errors):
+    """Append this run's matches and counts to docs/ so the dashboard stays live.
+    Keeps 45 days. Only public posting data goes here; resumes stay in email."""
+    DOCS.mkdir(exist_ok=True)
+    try:
+        log = json.loads(MATCHES_PATH.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        log = []
+    known = {j["id"] for j in log}
+    stamp = NOW.isoformat(timespec="seconds")
+    for j in matches:
+        if j["id"] in known:
+            continue
+        rs = j.get("resume") or {}
+        log.append({
+            "id": j["id"], "found": stamp, "title": j["title"], "company": j["company"],
+            "url": j["url"], "location": j.get("location", ""), "mode": j.get("mode", ""),
+            "score": j["score"], "tier": j["tier"], "domain": j.get("domain", ""),
+            "stack": j.get("stack"), "label": j.get("match_label", ""),
+            "tools": j.get("tools", [])[:10], "pay": j.get("pay", ""), "years": j.get("years"),
+            "source": SOURCE_NAMES.get(j["id"].split(":")[0], "Other"),
+            "resume_ats": rs.get("ats"), "h1b": j.get("h1b", ""), "note": j.get("note", ""),
+        })
+    cutoff = (NOW - timedelta(days=45)).isoformat()
+    log = [j for j in log if j["found"] >= cutoff][-3000:]
+    MATCHES_PATH.write_text(json.dumps(log, separators=(",", ":")))
+
+    try:
+        stats = json.loads(STATS_PATH.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        stats = {"days": {}}
+    day = NOW.astimezone(LOCAL_TZ).date().isoformat()
+    d = stats["days"].setdefault(day, {"runs": 0, "checked": 0, "tier1": 0, "tier2": 0, "lower": 0,
+                                       "resumes": 0, "reposts": 0, "drops": {}})
+    d["runs"] += 1
+    d["checked"] += n_checked
+    d["reposts"] += reposts
+    for j in matches:
+        d[{1: "tier1", 2: "tier2"}.get(j["tier"], "lower")] += 1
+        d["resumes"] += 1 if j.get("resume") else 0
+    for k, v in drops.items():
+        bump(d["drops"], k, v)
+    keep = sorted(stats["days"])[-45:]
+    stats["days"] = {k: stats["days"][k] for k in keep}
+    stats["updated"] = stamp
+    stats["feed_errors"] = [e[:160] for e in errors]
+    STATS_PATH.write_text(json.dumps(stats, indent=0, sort_keys=True))
+
 # ---------- weekly health report ----------
 
 def week_key():
@@ -963,6 +1020,7 @@ def main():
         digest = {"pending": rest[:int(CONFIG.get("digest_carryover", 40))], "pending_low": [], "last_slot": slot}
     save_digest(digest)
     save_seen(seen)
+    record_dashboard(matches, drops, len(to_check), reposts, errors)
 
     health["runs"] += 1
     health["tier1"] += len(t1)

@@ -41,4 +41,16 @@ if mine is not None:
     mine["calls"] = calls
     (ROOT / "adzuna.json").write_text(json.dumps(mine, indent=0))
 
+# Dashboard data: matches are a union by id; stats take this run's copy.
+(ROOT / "docs").mkdir(exist_ok=True)
+mine, remote = read(OURS / "matches.json"), read(ROOT / "docs" / "matches.json")
+if mine is not None:
+    by_id = {j["id"]: j for j in (remote or [])}
+    by_id.update({j["id"]: j for j in mine})
+    merged_m = sorted(by_id.values(), key=lambda j: j["found"])
+    (ROOT / "docs" / "matches.json").write_text(json.dumps(merged_m, separators=(",", ":")))
+mine = read(OURS / "stats.json")
+if mine is not None:
+    (ROOT / "docs" / "stats.json").write_text(json.dumps(mine, indent=0, sort_keys=True))
+
 print(f"Merged state: {len(ours)} local + {len(theirs)} remote -> {len(merged)} seen keys.")

@@ -52,10 +52,12 @@ jobs:
               mkdir -p "$STATE"
               cp seen.json digest.json health.json "$STATE"/ 2>/dev/null || true
               [ -f adzuna.json ] && cp adzuna.json "$STATE"/
+              cp docs/matches.json docs/stats.json "$STATE"/ 2>/dev/null || true
               git fetch -q origin main && git reset -q --hard origin/main || { sleep 5; continue; }
               python merge_state.py "$STATE"
               git add seen.json digest.json health.json
               [ -f adzuna.json ] && git add adzuna.json
+              git add docs/matches.json docs/stats.json 2>/dev/null || true
               git diff --cached --quiet && return 0
               git commit -q -m "Update seen jobs" && git push -q && return 0
               sleep $((5 * i))
