@@ -327,6 +327,9 @@
  "workday_pages_per_term": 2,
  "workday_top_terms": [""],
  "workday_top_pages_per_term": 3,
+ "workday_groups": 2,
+ "workday_spacing_sec": 1.0,
+ "workday_backup_every_min": 60,
  "companies": [
   {"name":"Adzuna (many employers)","ats":"adzuna","times_local":[8,16],"max_days_old":1,"queries":["data engineer","data analyst","analytics engineer","business intelligence"]},
   {"name":"Definitive Healthcare","ats":"greenhouse","slug":"definitivehc","priority":true,"gem":true},

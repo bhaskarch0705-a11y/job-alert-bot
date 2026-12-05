@@ -26,7 +26,6 @@ import smtplib
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import nullcontext
 from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 from pathlib import Path
@@ -48,7 +47,8 @@ STATS_PATH = DOCS / "stats.json"
 H1B = json.loads(H1B_PATH.read_text()) if H1B_PATH.exists() else {}
 HEADERS = {"User-Agent": "Mozilla/5.0 (personal job alert bot)", "Accept": "application/json"}
 WORKERS = 12
-WORKDAY_GATE = threading.BoundedSemaphore(3)
+WORKDAY_LOCK = threading.Lock()  # GitHub's shared IPs get throttled: one Workday call at a time
+WORKDAY_LAST = [0.0]
 NOW = datetime.now(timezone.utc)
 LOCAL_TZ = ZoneInfo(CONFIG.get("timezone", "America/Chicago"))
 
@@ -61,20 +61,31 @@ def fetch_json(url, payload=None):
         data = json.dumps(payload).encode("utf-8")
         headers["Content-Type"] = "application/json"
     req = Request(url, data=data, headers=headers)
-    # Workday rate-limits (HTTP 429) when many tenants on one cluster are hit at once,
-    # so Workday calls share a small pool and any 429/5xx is retried with backoff.
-    gate = WORKDAY_GATE if "myworkdayjobs.com" in url else nullcontext()
-    for attempt in range(3):
+    # Workday throttles GitHub's shared runner IPs hard (HTTP 429). Workday calls go
+    # one at a time, spaced out, and a 429 gets one short retry; after that the company
+    # is skipped until its next turn instead of burning the whole run.
+    workday = "myworkdayjobs.com" in url
+    tries = 2 if workday else 3
+    for attempt in range(tries):
         try:
-            with gate:
-                with urlopen(req, timeout=30) as r:
-                    return json.loads(r.read().decode("utf-8"))
+            if workday:
+                with WORKDAY_LOCK:
+                    gap = float(CONFIG.get("workday_spacing_sec", 1.0)) - (time.time() - WORKDAY_LAST[0])
+                    if gap > 0:
+                        time.sleep(gap)
+                    try:
+                        with urlopen(req, timeout=30) as r:
+                            return json.loads(r.read().decode("utf-8"))
+                    finally:
+                        WORKDAY_LAST[0] = time.time()
+            with urlopen(req, timeout=30) as r:
+                return json.loads(r.read().decode("utf-8"))
         except HTTPError as e:
-            if e.code not in (429, 500, 502, 503, 504) or attempt == 2:
+            if e.code not in (429, 500, 502, 503, 504) or attempt == tries - 1:
                 raise
             retry_after = e.headers.get("Retry-After") if e.headers else None
             wait = float(retry_after) if retry_after and retry_after.isdigit() else 10 * 2 ** attempt
-        time.sleep(min(wait, 60) + random.random() * 3)
+        time.sleep(min(wait, 20 if workday else 60) + random.random() * 3)
 
 
 def strip_html(s):
@@ -171,6 +182,20 @@ def from_ashby(c):
 
 
 UNSORTED_WARNED = set()
+WORKDAY_BACKUP_TURN = [True]
+
+
+def workday_turn(companies):
+    """Workday companies are split into groups that take turns (one group per run),
+    so each run sends far fewer Workday calls. Returns the companies to check now."""
+    groups = max(1, int(CONFIG.get("workday_groups", 2)))
+    slot = int(NOW.timestamp() // 600)  # one slot per 10 minutes
+    turn = slot // groups
+    every = max(1, int(CONFIG.get("workday_backup_every_min", 60)) // (10 * groups))
+    WORKDAY_BACKUP_TURN[0] = turn % every == 0
+    wd = [c for c in companies if c["ats"] == "workday"]
+    mine = {c["name"] for i, c in enumerate(wd) if i % groups == slot % groups}
+    return [c for c in companies if c["ats"] != "workday" or c["name"] in mine]
 
 
 def from_workday(c):
@@ -186,6 +211,8 @@ def from_workday(c):
     top_pages = int(CONFIG.get("workday_top_pages_per_term", pages))
     found = {}
     for term in terms:
+        if term and not WORKDAY_BACKUP_TURN[0]:
+            continue  # keyword backup search runs about once an hour, not every turn
         for page in range(top_pages if term in top_terms else pages):
             data = fetch_json(f"{base}/jobs", {
                 "appliedFacets": {}, "limit": 20, "offset": page * 20, "searchText": term,
@@ -948,8 +975,12 @@ def main():
         except Exception as e:  # one broken feed must not stop the rest
             return c, [], e
 
+    to_fetch = companies if mode == "--check" else workday_turn(companies)
+    print(f"Workday this run: {sum(c['ats'] == 'workday' for c in to_fetch)} of "
+          f"{sum(c['ats'] == 'workday' for c in companies)} companies"
+          + (" (with keyword backup search)" if WORKDAY_BACKUP_TURN[0] else ""))
     with ThreadPoolExecutor(WORKERS) as pool:
-        results = list(pool.map(grab, companies))
+        results = list(pool.map(grab, to_fetch))
     health = load_health()
     for c, jobs, err in results:
         label = c.get("slug") or c.get("site", "")
@@ -1002,7 +1033,7 @@ def main():
         if why != "ok":
             bump(drops, drop_reason(why))
 
-    print(f"Fetched {len(all_jobs)} jobs from {len(companies) - len(errors)} companies; "
+    print(f"Fetched {len(all_jobs)} jobs from {len(to_fetch) - len(errors)} companies; "
           f"checked {len(to_check)} unseen; tier 1: {len(t1)}, tier 2: {len(t2)}, lower fit: {len(t3)}, "
           f"dropped as low fit: {dropped}, reposts skipped: {reposts}.")
     if drops:
