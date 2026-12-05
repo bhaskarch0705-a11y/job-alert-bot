@@ -303,6 +303,9 @@ def norm_company(s):
     return " ".join(s.split())
 
 
+SKIPPED = set()  # feeds that skipped this run on purpose (Adzuna quota slots)
+
+
 def from_adzuna(c):
     """Adzuna job search API: new postings from thousands of US employers in one feed.
     The free key has a small monthly quota (about 1,000 calls), so Adzuna is only
@@ -312,10 +315,12 @@ def from_adzuna(c):
         raise RuntimeError("ADZUNA_APP_ID / ADZUNA_APP_KEY secrets are not set")
     local = NOW.astimezone(LOCAL_TZ)
     if not (int(c.get("start_hour", 6)) <= local.hour <= int(c.get("end_hour", 22))):
+        SKIPPED.add(c["name"])  # not its time slot: not an empty feed
         return
     slot = f"{local.date().isoformat()}-{local.hour // int(c.get('every_hours', 2))}"
     state = json.loads(ADZUNA_PATH.read_text()) if ADZUNA_PATH.exists() else {}
     if state.get("last_slot") == slot:
+        SKIPPED.add(c["name"])  # already called in this 2-hour slot
         return
     queries = c.get("queries", ["data engineer", "data analyst", "business intelligence"])
     found = {}
@@ -946,7 +951,7 @@ def main():
         label = c.get("slug") or c.get("site", "")
         if err is None:
             all_jobs.extend(jobs)
-            if not jobs:
+            if not jobs and c["name"] not in SKIPPED:
                 bump(health["empty"], c["name"])
             if mode == "--check":
                 print(f"OK   {c['name']:<32} {c['ats']:<10} {len(jobs)} jobs")
