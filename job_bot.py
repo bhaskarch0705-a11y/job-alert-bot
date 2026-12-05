@@ -48,7 +48,7 @@ STATS_PATH = DOCS / "stats.json"
 H1B = json.loads(H1B_PATH.read_text()) if H1B_PATH.exists() else {}
 HEADERS = {"User-Agent": "Mozilla/5.0 (personal job alert bot)", "Accept": "application/json"}
 WORKERS = 12
-WORKDAY_GATE = threading.BoundedSemaphore(4)
+WORKDAY_GATE = threading.BoundedSemaphore(3)
 NOW = datetime.now(timezone.utc)
 LOCAL_TZ = ZoneInfo(CONFIG.get("timezone", "America/Chicago"))
 
@@ -64,15 +64,17 @@ def fetch_json(url, payload=None):
     # Workday rate-limits (HTTP 429) when many tenants on one cluster are hit at once,
     # so Workday calls share a small pool and any 429/5xx is retried with backoff.
     gate = WORKDAY_GATE if "myworkdayjobs.com" in url else nullcontext()
-    for attempt in range(5):
+    for attempt in range(3):
         try:
             with gate:
                 with urlopen(req, timeout=30) as r:
                     return json.loads(r.read().decode("utf-8"))
         except HTTPError as e:
-            if e.code not in (429, 500, 502, 503, 504) or attempt == 4:
+            if e.code not in (429, 500, 502, 503, 504) or attempt == 2:
                 raise
-        time.sleep(3 * 2 ** attempt + random.random() * 3)
+            retry_after = e.headers.get("Retry-After") if e.headers else None
+            wait = float(retry_after) if retry_after and retry_after.isdigit() else 10 * 2 ** attempt
+        time.sleep(min(wait, 60) + random.random() * 3)
 
 
 def strip_html(s):
@@ -168,9 +170,14 @@ def from_ashby(c):
         }
 
 
+UNSORTED_WARNED = set()
+
+
 def from_workday(c):
-    """Workday career sites. Searches a few role keywords, then loads the full
-    description later, only for jobs that already pass the cheap checks."""
+    """Workday career sites. An empty search term returns the newest postings
+    overall (any title), so oddly-titled roles are not missed; the broad
+    title filter in config then decides locally. Full descriptions load
+    later, only for jobs that already pass the cheap checks."""
     host, tenant, site = c["host"], c["tenant"], c["site"]
     base = f"https://{host}/wday/cxs/{tenant}/{site}"
     terms = CONFIG.get("workday_search_terms", ["data analyst", "data engineer"])
@@ -189,6 +196,20 @@ def from_workday(c):
                 if path and path not in found:
                     found[path] = p
             if len(postings) < 20:
+                break
+            if term:
+                continue  # keyword results come by relevance, not date: no early stop
+            # Empty search = newest postings first. Once a whole page is older than
+            # yesterday, later pages hold nothing fresh. Only trusted when the page
+            # really is in date order; otherwise keep paging and warn once.
+            ages = [workday_age(p.get("postedOn")) for p in postings]
+            known = [a for a in ages if a is not None]
+            if known != sorted(known):
+                if tenant not in UNSORTED_WARNED:
+                    UNSORTED_WARNED.add(tenant)
+                    print(f"Workday {c['name']}: newest-first order not confirmed; early stop off.")
+                continue
+            if ages and all(a is not None and a > 1 for a in ages):
                 break
     for path, p in found.items():
         req_id = (p.get("bulletFields") or [path])[0]
