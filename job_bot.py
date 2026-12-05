@@ -742,7 +742,8 @@ def add_resumes(jobs, health):
     made = health.setdefault("resumes_by_day", {})
     left = int(rc.get("max_per_day", 15)) - made.get(today, 0)
     pick = [j for j in sorted(jobs, key=lambda j: -j["score"])
-            if j["score"] >= int(rc.get("min_score", 90)) and j.get("text")]
+            if j["score"] >= int(rc.get("min_score", 90)) and j.get("text")
+            and not (rc.get("skip_adzuna", True) and j["id"].startswith("az:"))]
     pick = pick[:max(0, min(left, int(rc.get("max_per_run", 3))))]
 
     def one(j):
