@@ -36,11 +36,13 @@
 "Bank of America (workday:Lateral-US): HTTP Error 429: Too Many Requests",
 "State Street (workday:Global): HTTP Error 429: Too Many Requests",
 "Fidelity (workday:FidelityCareers): HTTP Error 429: Too Many Requests",
+"Mastercard (workday:CorporateCareers): HTTP Error 429: Too Many Requests",
 "Fiserv (workday:EXT): HTTP Error 429: Too Many Requests",
 "Equifax (workday:External): HTTP Error 429: Too Many Requests",
 "Nationwide (workday:Nationwide_Career): HTTP Error 429: Too Many Requests",
 "Humana (workday:Humana_External_Career_Site): HTTP Error 429: Too Many Requests",
 "Elevance Health (workday:ANT): HTTP Error 429: Too Many Requests",
+"Devoted Health (workday:Devoted): HTTP Error 429: Too Many Requests",
 "Labcorp (workday:External): HTTP Error 429: Too Many Requests",
 "Fifth Third Bank (workday:53careers): HTTP Error 429: Too Many Requests",
 "Unum (workday:External): HTTP Error 429: Too Many Requests",
@@ -56,11 +58,9 @@
 "Adobe (workday:external_experienced): HTTP Error 429: Too Many Requests",
 "Zillow (workday:Zillow_Group_External): HTTP Error 429: Too Many Requests",
 "KeyBank (workday:External_Career_Site): HTTP Error 429: Too Many Requests",
-"Prime Therapeutics (workday:PrimeTherapeuticsCareers): HTTP Error 429: Too Many Requests",
 "R1 RCM (workday:R1RCM): HTTP Error 429: Too Many Requests",
 "CareSource (workday:CareSource): HTTP Error 429: Too Many Requests",
-"Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
 "Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-05T15:36:38+00:00"
+"updated": "2026-12-05T15:38:31+00:00"
 }
