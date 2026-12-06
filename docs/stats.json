@@ -49,20 +49,19 @@
 "feed_errors": [
 "PNC (workday:External): HTTP Error 429: Too Many Requests",
 "Northern Trust (workday:northerntrust): HTTP Error 429: Too Many Requests",
+"USAA (workday:USAAJOBSWD): HTTP Error 429: Too Many Requests",
 "PayPal (workday:jobs): HTTP Error 429: Too Many Requests",
 "TransUnion (workday:TransUnion): HTTP Error 429: Too Many Requests",
+"Travelers (workday:External): HTTP Error 429: Too Many Requests",
 "Allstate (workday:allstate_careers): HTTP Error 429: Too Many Requests",
 "Centene (workday:Centene_External): HTTP Error 429: Too Many Requests",
 "CVS Health / Aetna (workday:CVS_Health_Careers): HTTP Error 429: Too Many Requests",
 "McKesson (workday:External_Careers): HTTP Error 429: Too Many Requests",
-"Cardinal Health (workday:EXT): HTTP Error 429: Too Many Requests",
-"Blue Cross NC (workday:BCBSNC): HTTP Error 429: Too Many Requests",
 "Wells Fargo (workday:WellsFargoJobs): HTTP Error 429: Too Many Requests",
 "Citi (workday:2): HTTP Error 429: Too Many Requests",
 "Synchrony (workday:careers): HTTP Error 429: Too Many Requests",
 "Freddie Mac (workday:External): HTTP Error 429: Too Many Requests",
 "Prudential (workday:Careers): HTTP Error 429: Too Many Requests",
-"Cigna / Evernorth (workday:cignacareers): HTTP Error 429: Too Many Requests",
 "Abbott (workday:abbottcareers): HTTP Error 429: Too Many Requests",
 "Pfizer (workday:PfizerCareers): HTTP Error 429: Too Many Requests",
 "Thermo Fisher (workday:ThermoFisherCareers): HTTP Error 429: Too Many Requests",
@@ -71,7 +70,9 @@
 "UMB Bank (workday:UMBExternal): HTTP Error 429: Too Many Requests",
 "Truist (workday:Careers): HTTP Error 429: Too Many Requests",
 "BECU (workday:External): HTTP Error 429: Too Many Requests",
-"Evolent (workday:External): HTTP Error 429: Too Many Requests"
+"Evolent (workday:External): HTTP Error 429: Too Many Requests",
+"Blue Cross Blue Shield of Louisiana (workday:external): HTTP Error 429: Too Many Requests",
+"Kemper (workday:Kemper_Careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-06T14:43:03+00:00"
+"updated": "2026-12-06T14:44:51+00:00"
 }
