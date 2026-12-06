@@ -32,32 +32,30 @@
 "tier2": 21
 },
 "2026-12-06": {
-"checked": 384,
+"checked": 387,
 "drops": {
 "asks too many years": 3,
 "location": 1,
 "low fit": 13,
 "no sponsorship": 2,
 "seniority": 28,
-"title": 281
+"title": 284
 },
 "lower": 27,
 "reposts": 20,
 "resumes": 0,
-"runs": 79,
+"runs": 80,
 "tier1": 1,
 "tier2": 8
 }
 },
 "feed_errors": [
-"Nationwide (workday:Nationwide_Career): HTTP Error 429: Too Many Requests",
-"S&P Global (workday:SPGI_Careers): HTTP Error 429: Too Many Requests",
-"Guardian Life (workday:Guardian-Life-Careers): HTTP Error 429: Too Many Requests",
-"Medtronic (workday:MedtronicCareers): HTTP Error 429: Too Many Requests",
+"The Hartford (workday:Careers_External): HTTP Error 429: Too Many Requests",
+"Highmark Health (workday:highmark): HTTP Error 429: Too Many Requests",
 "Merck (workday:SearchJobs): HTTP Error 429: Too Many Requests",
-"Adobe (workday:external_experienced): HTTP Error 429: Too Many Requests",
-"KeyBank (workday:External_Career_Site): HTTP Error 429: Too Many Requests",
-"CareSource (workday:CareSource): HTTP Error 429: Too Many Requests"
+"R1 RCM (workday:R1RCM): HTTP Error 429: Too Many Requests",
+"CareSource (workday:CareSource): HTTP Error 429: Too Many Requests",
+"Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-06T22:38:14+00:00"
+"updated": "2026-12-06T22:50:19+00:00"
 }

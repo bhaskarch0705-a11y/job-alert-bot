@@ -424,7 +424,7 @@
 "no sponsorship": 13,
 "old posting": 65,
 "seniority": 75,
-"title": 8216
+"title": 8219
 },
 "empty": {
 "Adzuna (many employers)": 189
@@ -444,7 +444,7 @@
 "CVS Health / Aetna": 234,
 "Capital One": 155,
 "Cardinal Health": 230,
-"CareSource": 241,
+"CareSource": 242,
 "Centene": 234,
 "Cigna / Evernorth": 238,
 "Citi": 238,
@@ -463,7 +463,7 @@
 "Gopuff": 3,
 "Great American Insurance": 235,
 "Guardian Life": 241,
-"Highmark Health": 246,
+"Highmark Health": 247,
 "Humana": 241,
 "Huntington Bank": 155,
 "Intel": 229,
@@ -476,7 +476,7 @@
 "McKesson": 243,
 "Medtronic": 248,
 "MemorialCare": 4,
-"Merck": 249,
+"Merck": 250,
 "Mercury Insurance": 1,
 "Morgan Stanley": 242,
 "NVIDIA": 241,
@@ -489,11 +489,11 @@
 "PayPal": 234,
 "Pfizer": 240,
 "Piedmont Healthcare": 1,
-"Porch Insurance": 236,
+"Porch Insurance": 237,
 "Prime Healthcare": 1,
 "Prime Therapeutics": 234,
 "Prudential": 235,
-"R1 RCM": 245,
+"R1 RCM": 246,
 "Raymond James": 239,
 "S&P Global": 246,
 "Salesforce": 156,
@@ -502,7 +502,7 @@
 "Synchrony": 232,
 "T. Rowe Price": 233,
 "Tallahassee Memorial HealthCare": 2,
-"The Hartford": 243,
+"The Hartford": 244,
 "Thermo Fisher": 237,
 "TransUnion": 235,
 "Travelers": 227,
@@ -524,7 +524,7 @@
 "resumes_by_day": {
 "2026-12-05": 0
 },
-"runs": 410,
+"runs": 411,
 "tier1": 26,
 "tier2": 142,
 "week": "2026-W49"
