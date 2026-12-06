@@ -1,5 +1,13 @@
 {
  "companies": {
+  "AAA Life Insurance": {
+   "all_roles": 6,
+   "data_roles": 4
+  },
+  "AbbVie": {
+   "all_roles": 205,
+   "data_roles": 51
+  },
   "Abbott": {
    "all_roles": 0,
    "data_roles": 0
@@ -56,9 +64,17 @@
    "all_roles": 0,
    "data_roles": 0
   },
+  "Ambience Healthcare": {
+   "all_roles": 12,
+   "data_roles": 1
+  },
   "Amplitude": {
    "all_roles": 27,
    "data_roles": 3
+  },
+  "AngelList": {
+   "all_roles": 0,
+   "data_roles": 0
   },
   "Angle Health": {
    "all_roles": 1,
@@ -68,9 +84,17 @@
    "all_roles": 1,
    "data_roles": 0
   },
+  "Anthropic": {
+   "all_roles": 233,
+   "data_roles": 11
+  },
   "Arcadia": {
    "all_roles": 16,
    "data_roles": 3
+  },
+  "Ardent Health": {
+   "all_roles": 0,
+   "data_roles": 0
   },
   "Artera": {
    "all_roles": 2,
@@ -92,6 +116,10 @@
    "all_roles": 31,
    "data_roles": 10
   },
+  "BAE Systems": {
+   "all_roles": 2,
+   "data_roles": 0
+  },
   "BECU": {
    "all_roles": 0,
    "data_roles": 0
@@ -104,6 +132,10 @@
    "all_roles": 0,
    "data_roles": 0
   },
+  "Banner Life": {
+   "all_roles": 1,
+   "data_roles": 0
+  },
   "Bestow": {
    "all_roles": 0,
    "data_roles": 0
@@ -114,6 +146,10 @@
   },
   "Bill.com": {
    "all_roles": 0,
+   "data_roles": 0
+  },
+  "BillionToOne": {
+   "all_roles": 9,
    "data_roles": 0
   },
   "Blend": {
@@ -140,6 +176,18 @@
    "all_roles": 22,
    "data_roles": 2
   },
+  "Brigit": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
+  "BronxCare Health System": {
+   "all_roles": 37,
+   "data_roles": 2
+  },
+  "Burns & Wilcox": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
   "CVS Health / Aetna": {
    "all_roles": 562,
    "data_roles": 195
@@ -149,6 +197,10 @@
    "data_roles": 1
   },
   "Candid Health": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
+  "Capchase": {
    "all_roles": 0,
    "data_roles": 0
   },
@@ -184,6 +236,10 @@
    "all_roles": 3,
    "data_roles": 0
   },
+  "Charlie Health": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
   "Chime": {
    "all_roles": 0,
    "data_roles": 0
@@ -191,6 +247,10 @@
   "Cigna / Evernorth": {
    "all_roles": 368,
    "data_roles": 36
+  },
+  "Cincinnati Financial": {
+   "all_roles": 0,
+   "data_roles": 0
   },
   "Citi": {
    "all_roles": 1593,
@@ -232,6 +292,10 @@
    "all_roles": 1,
    "data_roles": 0
   },
+  "Community Health System Fresno": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
   "Commure": {
    "all_roles": 50,
    "data_roles": 0
@@ -251,6 +315,10 @@
   "Cross River": {
    "all_roles": 4,
    "data_roles": 1
+  },
+  "Crum & Forster": {
+   "all_roles": 0,
+   "data_roles": 0
   },
   "Current": {
    "all_roles": 4,
@@ -283,6 +351,10 @@
   "DoorDash": {
    "all_roles": 556,
    "data_roles": 85
+  },
+  "Doximity": {
+   "all_roles": 8,
+   "data_roles": 7
   },
   "Dremio": {
    "all_roles": 2,
@@ -340,6 +412,10 @@
    "all_roles": 0,
    "data_roles": 0
   },
+  "Federated Insurance": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
   "Federato": {
    "all_roles": 9,
    "data_roles": 0
@@ -376,6 +452,10 @@
    "all_roles": 30,
    "data_roles": 3
   },
+  "Fred Hutchinson Cancer Center": {
+   "all_roles": 81,
+   "data_roles": 14
+  },
   "Freddie Mac": {
    "all_roles": 0,
    "data_roles": 0
@@ -388,7 +468,15 @@
    "all_roles": 1,
    "data_roles": 1
   },
+  "GenScript": {
+   "all_roles": 34,
+   "data_roles": 0
+  },
   "GitLab": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
+  "Glean": {
    "all_roles": 0,
    "data_roles": 0
   },
@@ -420,6 +508,18 @@
    "all_roles": 0,
    "data_roles": 0
   },
+  "HDR": {
+   "all_roles": 6,
+   "data_roles": 1
+  },
+  "HH Health System": {
+   "all_roles": 5,
+   "data_roles": 0
+  },
+  "Harvey": {
+   "all_roles": 1,
+   "data_roles": 0
+  },
   "Headway": {
    "all_roles": 34,
    "data_roles": 0
@@ -448,6 +548,10 @@
    "all_roles": 31,
    "data_roles": 9
   },
+  "Highnote": {
+   "all_roles": 8,
+   "data_roles": 2
+  },
   "Hightouch": {
    "all_roles": 0,
    "data_roles": 0
@@ -464,6 +568,10 @@
    "all_roles": 157,
    "data_roles": 10
   },
+  "Human Interest": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
   "Humana": {
    "all_roles": 346,
    "data_roles": 65
@@ -471,6 +579,10 @@
   "Huntington Bank": {
    "all_roles": 0,
    "data_roles": 0
+  },
+  "Hyatt": {
+   "all_roles": 28,
+   "data_roles": 10
   },
   "Imprint": {
    "all_roles": 10,
@@ -500,6 +612,10 @@
    "all_roles": 1991,
    "data_roles": 71
   },
+  "Intuitive": {
+   "all_roles": 272,
+   "data_roles": 46
+  },
   "JPMorgan Chase": {
    "all_roles": 3286,
    "data_roles": 583
@@ -523,6 +639,10 @@
   "KeyBank": {
    "all_roles": 36,
    "data_roles": 28
+  },
+  "Kikoff": {
+   "all_roles": 25,
+   "data_roles": 10
   },
   "Kin Insurance": {
    "all_roles": 0,
@@ -549,6 +669,14 @@
    "data_roles": 0
   },
   "Lemonade": {
+   "all_roles": 1,
+   "data_roles": 0
+  },
+  "Liberty Mutual": {
+   "all_roles": 112,
+   "data_roles": 38
+  },
+  "Lithic": {
    "all_roles": 1,
    "data_roles": 0
   },
@@ -580,6 +708,14 @@
    "all_roles": 290,
    "data_roles": 25
   },
+  "MemorialCare": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
+  "Meow": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
   "Merck": {
    "all_roles": 0,
    "data_roles": 0
@@ -587,6 +723,10 @@
   "Mercury": {
    "all_roles": 59,
    "data_roles": 14
+  },
+  "Mercury Insurance": {
+   "all_roles": 0,
+   "data_roles": 0
   },
   "Mission Lane": {
    "all_roles": 2,
@@ -620,6 +760,10 @@
    "all_roles": 2985,
    "data_roles": 89
   },
+  "Natera": {
+   "all_roles": 71,
+   "data_roles": 11
+  },
   "Nationwide": {
    "all_roles": 66,
    "data_roles": 10
@@ -636,6 +780,10 @@
    "all_roles": 5,
    "data_roles": 2
   },
+  "NexHealth": {
+   "all_roles": 8,
+   "data_roles": 0
+  },
   "Nirvana Insurance": {
    "all_roles": 0,
    "data_roles": 0
@@ -647,6 +795,18 @@
   "Northern Trust": {
    "all_roles": 47,
    "data_roles": 7
+  },
+  "Northwestern Medicine": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
+  "Northwestern Mutual": {
+   "all_roles": 89,
+   "data_roles": 16
+  },
+  "Notable": {
+   "all_roles": 0,
+   "data_roles": 0
   },
   "Notion": {
    "all_roles": 0,
@@ -660,13 +820,29 @@
    "all_roles": 0,
    "data_roles": 0
   },
+  "OHSU": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
+  "Octave": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
   "Okta": {
    "all_roles": 121,
    "data_roles": 11
   },
+  "Old National Bank": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
   "Omada Health": {
    "all_roles": 8,
    "data_roles": 3
+  },
+  "OpenAI": {
+   "all_roles": 0,
+   "data_roles": 0
   },
   "Openly": {
    "all_roles": 0,
@@ -679,6 +855,10 @@
   "Oscar Health": {
    "all_roles": 28,
    "data_roles": 4
+  },
+  "Oura": {
+   "all_roles": 0,
+   "data_roles": 0
   },
   "PNC": {
    "all_roles": 92,
@@ -704,16 +884,32 @@
    "all_roles": 0,
    "data_roles": 0
   },
+  "Pelago": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
   "Peloton": {
    "all_roles": 46,
    "data_roles": 10
+  },
+  "Perplexity": {
+   "all_roles": 21,
+   "data_roles": 0
   },
   "Pfizer": {
    "all_roles": 48,
    "data_roles": 5
   },
+  "Physicians Mutual": {
+   "all_roles": 30,
+   "data_roles": 14
+  },
   "Pie Insurance": {
    "all_roles": 0,
+   "data_roles": 0
+  },
+  "Piedmont Healthcare": {
+   "all_roles": 2,
    "data_roles": 0
   },
   "Pinterest": {
@@ -724,9 +920,17 @@
    "all_roles": 42,
    "data_roles": 8
   },
+  "PointClickCare": {
+   "all_roles": 7,
+   "data_roles": 1
+  },
   "Porch Insurance": {
    "all_roles": 0,
    "data_roles": 0
+  },
+  "Prime Healthcare": {
+   "all_roles": 122,
+   "data_roles": 38
   },
   "Prime Therapeutics": {
    "all_roles": 13,
@@ -736,15 +940,27 @@
    "all_roles": 0,
    "data_roles": 0
   },
+  "Prosper": {
+   "all_roles": 32,
+   "data_roles": 11
+  },
   "Prudential": {
    "all_roles": 122,
    "data_roles": 34
+  },
+  "Qventus": {
+   "all_roles": 6,
+   "data_roles": 0
   },
   "R1 RCM": {
    "all_roles": 0,
    "data_roles": 0
   },
   "Ramp": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
+  "Range": {
    "all_roles": 0,
    "data_roles": 0
   },
@@ -788,6 +1004,10 @@
    "all_roles": 75,
    "data_roles": 10
   },
+  "SageSure": {
+   "all_roles": 8,
+   "data_roles": 4
+  },
   "Salesforce": {
    "all_roles": 2057,
    "data_roles": 90
@@ -799,6 +1019,14 @@
   "Scale AI": {
    "all_roles": 93,
    "data_roles": 4
+  },
+  "Self Financial": {
+   "all_roles": 3,
+   "data_roles": 3
+  },
+  "Sentry": {
+   "all_roles": 0,
+   "data_roles": 0
   },
   "Sezzle": {
    "all_roles": 14,
@@ -868,6 +1096,14 @@
    "all_roles": 0,
    "data_roles": 0
   },
+  "Suki": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
+  "Supabase": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
   "Sure": {
    "all_roles": 0,
    "data_roles": 0
@@ -896,9 +1132,17 @@
    "all_roles": 0,
    "data_roles": 0
   },
+  "Tallahassee Memorial HealthCare": {
+   "all_roles": 8,
+   "data_roles": 0
+  },
   "Tebra": {
    "all_roles": 0,
    "data_roles": 0
+  },
+  "Temporal": {
+   "all_roles": 15,
+   "data_roles": 1
   },
   "Thatch": {
    "all_roles": 0,
@@ -944,6 +1188,14 @@
    "all_roles": 96,
    "data_roles": 7
   },
+  "Twin Health": {
+   "all_roles": 13,
+   "data_roles": 4
+  },
+  "Two Chairs": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
   "U.S. Bank": {
    "all_roles": 956,
    "data_roles": 183
@@ -955,6 +1207,10 @@
   "USAA": {
    "all_roles": 114,
    "data_roles": 57
+  },
+  "University of Colorado": {
+   "all_roles": 252,
+   "data_roles": 16
   },
   "Unum": {
    "all_roles": 21,
@@ -980,6 +1236,10 @@
    "all_roles": 62,
    "data_roles": 4
   },
+  "Vestwell": {
+   "all_roles": 5,
+   "data_roles": 2
+  },
   "Vida Health": {
    "all_roles": 0,
    "data_roles": 0
@@ -988,9 +1248,17 @@
    "all_roles": 1,
    "data_roles": 0
   },
+  "W. R. Berkley": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
   "Wealthfront": {
    "all_roles": 16,
    "data_roles": 5
+  },
+  "Webflow": {
+   "all_roles": 7,
+   "data_roles": 1
   },
   "Wells Fargo": {
    "all_roles": 662,
@@ -1000,9 +1268,17 @@
    "all_roles": 0,
    "data_roles": 0
   },
+  "Western & Southern Financial Group": {
+   "all_roles": 0,
+   "data_roles": 0
+  },
   "Wheel": {
    "all_roles": 0,
    "data_roles": 0
+  },
+  "Whoop": {
+   "all_roles": 34,
+   "data_roles": 2
   },
   "Zelis": {
    "all_roles": 0,
@@ -1015,6 +1291,14 @@
   "Zillow": {
    "all_roles": 83,
    "data_roles": 21
+  },
+  "Zions Bancorporation": {
+   "all_roles": 72,
+   "data_roles": 34
+  },
+  "Zip": {
+   "all_roles": 2,
+   "data_roles": 1
   },
   "ZipRecruiter": {
    "all_roles": 21,
@@ -1036,6 +1320,6 @@
   "FY2026 Q1"
  ],
  "period": "FY2026 Q1 to FY2026 Q4",
- "sig": "5afafd553131",
- "updated": "2026-11-22"
+ "sig": "c2daf47f85e0",
+ "updated": "2026-12-06"
 }
