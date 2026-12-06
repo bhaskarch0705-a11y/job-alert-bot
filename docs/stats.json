@@ -13,7 +13,7 @@
 "tier2": 0
 },
 "2026-12-05": {
-"checked": 8138,
+"checked": 8140,
 "drops": {
 "asks too many years": 3,
 "location": 6,
@@ -22,43 +22,33 @@
 "no sponsorship": 11,
 "old posting": 65,
 "seniority": 47,
-"title": 7928
+"title": 7930
 },
 "lower": 21,
 "reposts": 16,
 "resumes": 0,
-"runs": 99,
+"runs": 100,
 "tier1": 6,
 "tier2": 21
 }
 },
 "feed_errors": [
-"PNC (workday:External): HTTP Error 429: Too Many Requests",
-"PayPal (workday:jobs): HTTP Error 429: Too Many Requests",
-"TransUnion (workday:TransUnion): HTTP Error 429: Too Many Requests",
-"Travelers (workday:External): HTTP Error 429: Too Many Requests",
-"Allstate (workday:allstate_careers): HTTP Error 429: Too Many Requests",
 "Centene (workday:Centene_External): HTTP Error 429: Too Many Requests",
 "CVS Health / Aetna (workday:CVS_Health_Careers): HTTP Error 429: Too Many Requests",
 "McKesson (workday:External_Careers): HTTP Error 429: Too Many Requests",
-"Cardinal Health (workday:EXT): HTTP Error 429: Too Many Requests",
 "Blue Cross NC (workday:BCBSNC): HTTP Error 429: Too Many Requests",
-"Wells Fargo (workday:WellsFargoJobs): HTTP Error 429: Too Many Requests",
 "Citi (workday:2): HTTP Error 429: Too Many Requests",
 "Synchrony (workday:careers): HTTP Error 429: Too Many Requests",
 "T. Rowe Price (workday:TRowePrice): HTTP Error 429: Too Many Requests",
 "Freddie Mac (workday:External): HTTP Error 429: Too Many Requests",
+"Prudential (workday:Careers): HTTP Error 429: Too Many Requests",
 "Cigna / Evernorth (workday:cignacareers): HTTP Error 429: Too Many Requests",
 "Abbott (workday:abbottcareers): HTTP Error 429: Too Many Requests",
-"Pfizer (workday:PfizerCareers): HTTP Error 429: Too Many Requests",
-"Thermo Fisher (workday:ThermoFisherCareers): HTTP Error 429: Too Many Requests",
 "NVIDIA (workday:NVIDIAExternalCareerSite): HTTP Error 429: Too Many Requests",
-"Intel (workday:External): HTTP Error 429: Too Many Requests",
 "UMB Bank (workday:UMBExternal): HTTP Error 429: Too Many Requests",
 "Truist (workday:Careers): HTTP Error 429: Too Many Requests",
-"Evolent (workday:External): HTTP Error 429: Too Many Requests",
 "Blue Cross Blue Shield of Louisiana (workday:external): HTTP Error 429: Too Many Requests",
 "Kemper (workday:Kemper_Careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-06T05:07:03+00:00"
+"updated": "2026-12-06T05:20:14+00:00"
 }
