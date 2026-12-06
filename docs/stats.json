@@ -32,34 +32,44 @@
 "tier2": 21
 },
 "2026-12-06": {
-"checked": 191,
+"checked": 201,
 "drops": {
 "location": 1,
 "low fit": 7,
 "seniority": 16,
-"title": 136
+"title": 146
 },
 "lower": 17,
 "reposts": 13,
 "resumes": 0,
-"runs": 45,
+"runs": 46,
 "tier1": 0,
 "tier2": 1
 }
 },
 "feed_errors": [
-"PayPal (workday:jobs): HTTP Error 429: Too Many Requests",
-"CVS Health / Aetna (workday:CVS_Health_Careers): HTTP Error 429: Too Many Requests",
+"PNC (workday:External): HTTP Error 429: Too Many Requests",
+"Northern Trust (workday:northerntrust): HTTP Error 429: Too Many Requests",
+"TransUnion (workday:TransUnion): HTTP Error 429: Too Many Requests",
+"Allstate (workday:allstate_careers): HTTP Error 429: Too Many Requests",
+"Centene (workday:Centene_External): HTTP Error 429: Too Many Requests",
 "McKesson (workday:External_Careers): HTTP Error 429: Too Many Requests",
-"Wells Fargo (workday:WellsFargoJobs): HTTP Error 429: Too Many Requests",
+"Blue Cross NC (workday:BCBSNC): HTTP Error 429: Too Many Requests",
+"Citi (workday:2): HTTP Error 429: Too Many Requests",
+"Synchrony (workday:careers): HTTP Error 429: Too Many Requests",
+"T. Rowe Price (workday:TRowePrice): HTTP Error 429: Too Many Requests",
+"Freddie Mac (workday:External): HTTP Error 429: Too Many Requests",
 "Abbott (workday:abbottcareers): HTTP Error 429: Too Many Requests",
 "Pfizer (workday:PfizerCareers): HTTP Error 429: Too Many Requests",
 "Thermo Fisher (workday:ThermoFisherCareers): HTTP Error 429: Too Many Requests",
 "NVIDIA (workday:NVIDIAExternalCareerSite): HTTP Error 429: Too Many Requests",
+"Intel (workday:External): HTTP Error 429: Too Many Requests",
 "UMB Bank (workday:UMBExternal): HTTP Error 429: Too Many Requests",
 "Truist (workday:Careers): HTTP Error 429: Too Many Requests",
+"BECU (workday:External): HTTP Error 429: Too Many Requests",
+"Evolent (workday:External): HTTP Error 429: Too Many Requests",
 "Blue Cross Blue Shield of Louisiana (workday:external): HTTP Error 429: Too Many Requests",
 "Kemper (workday:Kemper_Careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-06T15:49:38+00:00"
+"updated": "2026-12-06T16:01:20+00:00"
 }
