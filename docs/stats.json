@@ -43,7 +43,7 @@
 "lower": 17,
 "reposts": 13,
 "resumes": 0,
-"runs": 66,
+"runs": 67,
 "tier1": 0,
 "tier2": 1
 }
@@ -80,5 +80,5 @@
 "Blue Cross Blue Shield of Louisiana (workday:external): HTTP Error 429: Too Many Requests",
 "Kemper (workday:Kemper_Careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-06T20:08:33+00:00"
+"updated": "2026-12-06T20:20:01+00:00"
 }
