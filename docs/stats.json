@@ -27,7 +27,7 @@
 "lower": 21,
 "reposts": 16,
 "resumes": 0,
-"runs": 80,
+"runs": 81,
 "tier1": 5,
 "tier2": 21
 }
@@ -64,5 +64,5 @@
 "Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
 "Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-05T23:59:46+00:00"
+"updated": "2026-12-06T00:11:03+00:00"
 }
