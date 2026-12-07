@@ -32,7 +32,7 @@
 "tier2": 21
 },
 "2026-12-06": {
-"checked": 435,
+"checked": 443,
 "drops": {
 "asks too many years": 3,
 "location": 1,
@@ -40,14 +40,14 @@
 "no sponsorship": 2,
 "old posting": 2,
 "seniority": 28,
-"title": 330
+"title": 337
 },
 "lower": 27,
 "reposts": 20,
 "resumes": 0,
-"runs": 98,
+"runs": 99,
 "tier1": 1,
-"tier2": 8
+"tier2": 9
 }
 },
 "feed_errors": [
@@ -74,13 +74,11 @@
 "Medtronic (workday:MedtronicCareers): HTTP Error 429: Too Many Requests",
 "Merck (workday:SearchJobs): HTTP Error 429: Too Many Requests",
 "Adobe (workday:external_experienced): HTTP Error 429: Too Many Requests",
-"Zillow (workday:Zillow_Group_External): HTTP Error 429: Too Many Requests",
 "KeyBank (workday:External_Career_Site): HTTP Error 429: Too Many Requests",
-"Prime Therapeutics (workday:PrimeTherapeuticsCareers): HTTP Error 429: Too Many Requests",
 "R1 RCM (workday:R1RCM): HTTP Error 429: Too Many Requests",
 "CareSource (workday:CareSource): HTTP Error 429: Too Many Requests",
 "Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
 "Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-07T02:59:12+00:00"
+"updated": "2026-12-07T03:58:13+00:00"
 }
