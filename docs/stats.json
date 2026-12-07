@@ -50,14 +50,15 @@
 "tier2": 9
 },
 "2026-12-07": {
-"checked": 14,
+"checked": 15,
 "drops": {
+"location": 1,
 "title": 14
 },
 "lower": 0,
 "reposts": 0,
 "resumes": 0,
-"runs": 2,
+"runs": 3,
 "tier1": 0,
 "tier2": 0
 }
@@ -91,8 +92,7 @@
 "Prime Therapeutics (workday:PrimeTherapeuticsCareers): HTTP Error 429: Too Many Requests",
 "R1 RCM (workday:R1RCM): HTTP Error 429: Too Many Requests",
 "CareSource (workday:CareSource): HTTP Error 429: Too Many Requests",
-"Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
 "Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-07T07:18:34+00:00"
+"updated": "2026-12-07T07:30:00+00:00"
 }
