@@ -50,16 +50,16 @@
 "tier2": 9
 },
 "2026-12-07": {
-"checked": 35,
+"checked": 43,
 "drops": {
 "location": 1,
 "no description": 1,
-"title": 33
+"title": 41
 },
 "lower": 0,
 "reposts": 0,
 "resumes": 0,
-"runs": 6,
+"runs": 7,
 "tier1": 0,
 "tier2": 0
 }
@@ -70,7 +70,7 @@
 "USAA (workday:USAAJOBSWD): HTTP Error 429: Too Many Requests",
 "PayPal (workday:jobs): HTTP Error 429: Too Many Requests",
 "TransUnion (workday:TransUnion): HTTP Error 429: Too Many Requests",
-"Travelers (workday:External): HTTP Error 429: Too Many Requests",
+"Allstate (workday:allstate_careers): HTTP Error 429: Too Many Requests",
 "Centene (workday:Centene_External): HTTP Error 429: Too Many Requests",
 "CVS Health / Aetna (workday:CVS_Health_Careers): HTTP Error 429: Too Many Requests",
 "McKesson (workday:External_Careers): HTTP Error 429: Too Many Requests",
@@ -95,5 +95,5 @@
 "Blue Cross Blue Shield of Louisiana (workday:external): HTTP Error 429: Too Many Requests",
 "Kemper (workday:Kemper_Careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-07T08:04:44+00:00"
+"updated": "2026-12-07T09:21:45+00:00"
 }
