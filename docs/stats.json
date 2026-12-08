@@ -67,6 +67,19 @@
 "runs": 21,
 "tier1": 2,
 "tier2": 12
+},
+"2026-12-08": {
+"checked": 57,
+"drops": {
+"location": 1,
+"title": 56
+},
+"lower": 0,
+"reposts": 0,
+"resumes": 0,
+"runs": 1,
+"tier1": 0,
+"tier2": 0
 }
 },
 "feed_errors": [
@@ -99,7 +112,8 @@
 "Truist (workday:Careers): HTTP Error 429: Too Many Requests",
 "BECU (workday:External): HTTP Error 429: Too Many Requests",
 "Evolent (workday:External): HTTP Error 429: Too Many Requests",
+"Blue Cross Blue Shield of Louisiana (workday:external): HTTP Error 429: Too Many Requests",
 "Kemper (workday:Kemper_Careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-08T02:41:58+00:00"
+"updated": "2026-12-08T12:48:04+00:00"
 }
