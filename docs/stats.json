@@ -69,19 +69,19 @@
 "tier2": 12
 },
 "2026-12-08": {
-"checked": 949,
+"checked": 951,
 "drops": {
 "asks too many years": 8,
 "location": 2,
 "low fit": 9,
 "no sponsorship": 5,
 "seniority": 17,
-"title": 843
+"title": 845
 },
 "lower": 21,
 "reposts": 16,
 "resumes": 0,
-"runs": 8,
+"runs": 9,
 "tier1": 16,
 "tier2": 12
 }
@@ -119,5 +119,5 @@
 "Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
 "Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-09T00:19:24+00:00"
+"updated": "2026-12-09T00:31:22+00:00"
 }
