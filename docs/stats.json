@@ -86,30 +86,31 @@
 "tier2": 12
 },
 "2026-12-09": {
-"checked": 98,
+"checked": 947,
 "drops": {
-"location": 2,
-"title": 96
+"asks too many years": 8,
+"location": 4,
+"low fit": 9,
+"no sponsorship": 1,
+"seniority": 23,
+"title": 860
 },
-"lower": 0,
-"reposts": 0,
+"lower": 23,
+"reposts": 8,
 "resumes": 0,
-"runs": 5,
-"tier1": 0,
-"tier2": 0
+"runs": 6,
+"tier1": 4,
+"tier2": 7
 }
 },
 "feed_errors": [
 "Bank of America (workday:Lateral-US): HTTP Error 429: Too Many Requests",
-"State Street (workday:Global): HTTP Error 429: Too Many Requests",
 "Fidelity (workday:FidelityCareers): HTTP Error 429: Too Many Requests",
 "Mastercard (workday:CorporateCareers): HTTP Error 429: Too Many Requests",
 "Fiserv (workday:EXT): HTTP Error 429: Too Many Requests",
 "Equifax (workday:External): HTTP Error 429: Too Many Requests",
-"Nationwide (workday:Nationwide_Career): HTTP Error 429: Too Many Requests",
 "Humana (workday:Humana_External_Career_Site): HTTP Error 429: Too Many Requests",
 "Elevance Health (workday:ANT): HTTP Error 429: Too Many Requests",
-"Devoted Health (workday:Devoted): HTTP Error 429: Too Many Requests",
 "Labcorp (workday:External): HTTP Error 429: Too Many Requests",
 "Cribl (greenhouse:cribl): HTTP Error 404: Not Found",
 "Fifth Third Bank (workday:53careers): HTTP Error 429: Too Many Requests",
@@ -118,7 +119,6 @@
 "Morgan Stanley (workday:External): HTTP Error 429: Too Many Requests",
 "Raymond James (workday:RaymondJamesCareers): HTTP Error 429: Too Many Requests",
 "S&P Global (workday:SPGI_Careers): HTTP Error 429: Too Many Requests",
-"The Hartford (workday:Careers_External): HTTP Error 429: Too Many Requests",
 "Guardian Life (workday:Guardian-Life-Careers): HTTP Error 429: Too Many Requests",
 "Highmark Health (workday:highmark): HTTP Error 429: Too Many Requests",
 "Medtronic (workday:MedtronicCareers): HTTP Error 429: Too Many Requests",
@@ -132,5 +132,5 @@
 "Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
 "Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-09T10:17:44+00:00"
+"updated": "2026-12-10T00:34:35+00:00"
 }
