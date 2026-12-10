@@ -104,18 +104,19 @@
 "tier2": 7
 },
 "2026-12-10": {
-"checked": 727,
+"checked": 960,
 "drops": {
 "low fit": 4,
+"no description": 1,
 "no sponsorship": 2,
 "old posting": 1,
 "seniority": 6,
-"title": 689
+"title": 921
 },
 "lower": 10,
 "reposts": 8,
 "resumes": 0,
-"runs": 4,
+"runs": 5,
 "tier1": 2,
 "tier2": 5
 }
@@ -125,24 +126,23 @@
 "State Street (workday:Global): HTTP Error 429: Too Many Requests",
 "Fidelity (workday:FidelityCareers): HTTP Error 429: Too Many Requests",
 "Mastercard (workday:CorporateCareers): HTTP Error 429: Too Many Requests",
-"Fiserv (workday:EXT): HTTP Error 429: Too Many Requests",
-"Equifax (workday:External): HTTP Error 429: Too Many Requests",
 "Nationwide (workday:Nationwide_Career): HTTP Error 429: Too Many Requests",
-"Humana (workday:Humana_External_Career_Site): HTTP Error 429: Too Many Requests",
 "Elevance Health (workday:ANT): HTTP Error 429: Too Many Requests",
 "Labcorp (workday:External): HTTP Error 429: Too Many Requests",
 "Cribl (greenhouse:cribl): HTTP Error 404: Not Found",
 "Unum (workday:External): HTTP Error 429: Too Many Requests",
 "U.S. Bank (workday:US_Bank_Careers): HTTP Error 429: Too Many Requests",
 "Morgan Stanley (workday:External): HTTP Error 429: Too Many Requests",
+"Raymond James (workday:RaymondJamesCareers): HTTP Error 429: Too Many Requests",
 "S&P Global (workday:SPGI_Careers): HTTP Error 429: Too Many Requests",
 "The Hartford (workday:Careers_External): HTTP Error 429: Too Many Requests",
-"Highmark Health (workday:highmark): HTTP Error 429: Too Many Requests",
-"Medtronic (workday:MedtronicCareers): HTTP Error 429: Too Many Requests",
+"Guardian Life (workday:Guardian-Life-Careers): HTTP Error 429: Too Many Requests",
 "Merck (workday:SearchJobs): HTTP Error 429: Too Many Requests",
 "Adobe (workday:external_experienced): HTTP Error 429: Too Many Requests",
 "Zillow (workday:Zillow_Group_External): HTTP Error 429: Too Many Requests",
-"KeyBank (workday:External_Career_Site): HTTP Error 429: Too Many Requests"
+"KeyBank (workday:External_Career_Site): HTTP Error 429: Too Many Requests",
+"Prime Therapeutics (workday:PrimeTherapeuticsCareers): HTTP Error 429: Too Many Requests",
+"R1 RCM (workday:R1RCM): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-10T15:37:41+00:00"
+"updated": "2026-12-10T15:51:03+00:00"
 }
