@@ -121,19 +121,19 @@
 "tier2": 5
 },
 "2026-12-11": {
-"checked": 1411,
+"checked": 1413,
 "drops": {
 "asks too many years": 7,
 "location": 3,
 "low fit": 5,
 "no sponsorship": 1,
 "seniority": 19,
-"title": 1312
+"title": 1314
 },
 "lower": 21,
 "reposts": 18,
 "resumes": 0,
-"runs": 6,
+"runs": 7,
 "tier1": 6,
 "tier2": 19
 }
@@ -172,5 +172,5 @@
 "Blue Cross Blue Shield of Louisiana (workday:external): HTTP Error 429: Too Many Requests",
 "Kemper (workday:Kemper_Careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-12T01:09:22+00:00"
+"updated": "2026-12-12T01:21:00+00:00"
 }
