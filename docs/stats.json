@@ -121,26 +121,30 @@
 "tier2": 5
 },
 "2026-12-11": {
-"checked": 675,
+"checked": 1411,
 "drops": {
-"asks too many years": 1,
-"location": 2,
+"asks too many years": 7,
+"location": 3,
+"low fit": 5,
 "no sponsorship": 1,
-"seniority": 7,
-"title": 660
+"seniority": 19,
+"title": 1312
 },
-"lower": 1,
-"reposts": 0,
+"lower": 21,
+"reposts": 18,
 "resumes": 0,
-"runs": 5,
-"tier1": 3,
-"tier2": 0
+"runs": 6,
+"tier1": 6,
+"tier2": 19
 }
 },
 "feed_errors": [
+"PNC (workday:External): HTTP Error 429: Too Many Requests",
 "Northern Trust (workday:northerntrust): HTTP Error 429: Too Many Requests",
 "USAA (workday:USAAJOBSWD): HTTP Error 429: Too Many Requests",
 "PayPal (workday:jobs): HTTP Error 429: Too Many Requests",
+"TransUnion (workday:TransUnion): HTTP Error 429: Too Many Requests",
+"Travelers (workday:External): HTTP Error 429: Too Many Requests",
 "Allstate (workday:allstate_careers): HTTP Error 429: Too Many Requests",
 "Centene (workday:Centene_External): HTTP Error 429: Too Many Requests",
 "CVS Health / Aetna (workday:CVS_Health_Careers): HTTP Error 429: Too Many Requests",
@@ -148,6 +152,7 @@
 "Cardinal Health (workday:EXT): HTTP Error 429: Too Many Requests",
 "Cribl (greenhouse:cribl): HTTP Error 404: Not Found",
 "Blue Cross NC (workday:BCBSNC): HTTP Error 429: Too Many Requests",
+"JPMorgan Chase (oracle:CX_1001): HTTP Error 302: Moved Temporarily",
 "Wells Fargo (workday:WellsFargoJobs): HTTP Error 429: Too Many Requests",
 "Citi (workday:2): HTTP Error 429: Too Many Requests",
 "Synchrony (workday:careers): HTTP Error 429: Too Many Requests",
@@ -167,5 +172,5 @@
 "Blue Cross Blue Shield of Louisiana (workday:external): HTTP Error 429: Too Many Requests",
 "Kemper (workday:Kemper_Careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-11T08:42:02+00:00"
+"updated": "2026-12-12T01:09:22+00:00"
 }
