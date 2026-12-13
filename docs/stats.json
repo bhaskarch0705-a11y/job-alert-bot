@@ -152,17 +152,18 @@
 "tier2": 10
 },
 "2026-12-13": {
-"checked": 52,
+"checked": 215,
 "drops": {
-"seniority": 1,
-"title": 51
+"low fit": 6,
+"seniority": 30,
+"title": 160
 },
-"lower": 0,
-"reposts": 0,
+"lower": 13,
+"reposts": 3,
 "resumes": 0,
-"runs": 5,
+"runs": 6,
 "tier1": 0,
-"tier2": 0
+"tier2": 3
 }
 },
 "feed_errors": [
@@ -175,7 +176,6 @@
 "Nationwide (workday:Nationwide_Career): HTTP Error 429: Too Many Requests",
 "Humana (workday:Humana_External_Career_Site): HTTP Error 429: Too Many Requests",
 "Elevance Health (workday:ANT): HTTP Error 429: Too Many Requests",
-"Devoted Health (workday:Devoted): HTTP Error 429: Too Many Requests",
 "Labcorp (workday:External): HTTP Error 429: Too Many Requests",
 "Cribl (greenhouse:cribl): HTTP Error 404: Not Found",
 "Fifth Third Bank (workday:53careers): HTTP Error 429: Too Many Requests",
@@ -198,5 +198,5 @@
 "Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
 "Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-13T07:31:02+00:00"
+"updated": "2026-12-13T22:34:22+00:00"
 }
