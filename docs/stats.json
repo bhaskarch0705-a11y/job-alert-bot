@@ -161,7 +161,7 @@
 "lower": 13,
 "reposts": 3,
 "resumes": 0,
-"runs": 8,
+"runs": 9,
 "tier1": 0,
 "tier2": 3
 }
@@ -195,7 +195,9 @@
 "KeyBank (workday:External_Career_Site): HTTP Error 429: Too Many Requests",
 "Prime Therapeutics (workday:PrimeTherapeuticsCareers): HTTP Error 429: Too Many Requests",
 "R1 RCM (workday:R1RCM): HTTP Error 429: Too Many Requests",
-"CareSource (workday:CareSource): HTTP Error 429: Too Many Requests"
+"CareSource (workday:CareSource): HTTP Error 429: Too Many Requests",
+"Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
+"Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-13T22:58:12+00:00"
+"updated": "2026-12-13T23:10:22+00:00"
 }
