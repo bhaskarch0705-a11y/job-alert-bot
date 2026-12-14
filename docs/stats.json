@@ -166,19 +166,20 @@
 "tier2": 3
 },
 "2026-12-14": {
-"checked": 76,
+"checked": 81,
 "drops": {
-"title": 75
+"title": 80
 },
 "lower": 0,
 "reposts": 0,
 "resumes": 0,
-"runs": 2,
+"runs": 3,
 "tier1": 0,
 "tier2": 1
 }
 },
 "feed_errors": [
+"Bank of America (workday:Lateral-US): HTTP Error 429: Too Many Requests",
 "State Street (workday:Global): HTTP Error 429: Too Many Requests",
 "Fidelity (workday:FidelityCareers): HTTP Error 429: Too Many Requests",
 "Mastercard (workday:CorporateCareers): HTTP Error 429: Too Many Requests",
@@ -211,5 +212,5 @@
 "Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
 "Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-14T10:38:58+00:00"
+"updated": "2026-12-14T10:50:31+00:00"
 }
