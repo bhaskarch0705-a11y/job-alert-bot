@@ -1,30 +1,5 @@
 {
-"pending": [
-{
-"id": "wd:huntington:R0077012",
-"title": "Senior TM Sales Data and Insights Analyst",
-"url": "https://huntington.wd12.myworkdayjobs.com/HNBcareers/job/Columbus-OH/Senior-TM-Sales-Data-and-Insights-Analyst_R0077012",
-"location": "Columbus, OH",
-"age": 0,
-"pay": "$70,000 - $140,000",
-"company": "Huntington Bank",
-"priority_company": true,
-"gem": false,
-"years": 5,
-"mode": "Remote",
-"note": "",
-"h1b": "H-1B: no data-role filings found (FY2026 Q1 to FY2026 Q4)",
-"match_label": "",
-"stack": 25,
-"score": 65,
-"tier": 2,
-"domain": "core",
-"tools": [
-"Tableau"
-],
-"why": "Domain +40 (domain company) | Tools +5 (Tableau) | Title +10 | Exp +10 (asks 5 yrs)"
-}
-],
+"pending": [],
 "pending_low": [],
-"last_slot": "2026-12-15-21"
+"last_slot": "2026-12-16-09"
 }
