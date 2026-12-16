@@ -179,22 +179,22 @@
 "tier2": 1
 },
 "2026-12-15": {
-"checked": 742,
+"checked": 1551,
 "drops": {
-"asks too many years": 1,
+"asks too many years": 2,
 "location": 1,
-"low fit": 1,
+"low fit": 7,
 "no description": 1,
-"no sponsorship": 1,
-"seniority": 2,
-"title": 724
+"no sponsorship": 3,
+"seniority": 18,
+"title": 1456
 },
-"lower": 1,
-"reposts": 4,
+"lower": 16,
+"reposts": 26,
 "resumes": 0,
-"runs": 5,
-"tier1": 2,
-"tier2": 4
+"runs": 6,
+"tier1": 6,
+"tier2": 15
 }
 },
 "feed_errors": [
@@ -227,10 +227,9 @@
 "UMB Bank (workday:UMBExternal): HTTP Error 429: Too Many Requests",
 "Truist (workday:Careers): HTTP Error 429: Too Many Requests",
 "BECU (workday:External): HTTP Error 429: Too Many Requests",
-"Zelis (workday:ZelisCareers): HTTP Error 429: Too Many Requests",
 "Evolent (workday:External): HTTP Error 429: Too Many Requests",
 "Blue Cross Blue Shield of Louisiana (workday:external): HTTP Error 429: Too Many Requests",
 "Kemper (workday:Kemper_Careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-15T09:02:33+00:00"
+"updated": "2026-12-16T04:05:37+00:00"
 }
