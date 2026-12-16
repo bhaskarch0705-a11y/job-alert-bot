@@ -179,36 +179,32 @@
 "tier2": 1
 },
 "2026-12-15": {
-"checked": 1627,
+"checked": 1798,
 "drops": {
 "asks too many years": 2,
 "location": 1,
 "low fit": 7,
-"no description": 1,
+"no description": 2,
 "no sponsorship": 3,
 "seniority": 18,
-"title": 1531
+"title": 1701
 },
 "lower": 16,
 "reposts": 26,
 "resumes": 0,
-"runs": 8,
+"runs": 9,
 "tier1": 6,
 "tier2": 16
 }
 },
 "feed_errors": [
-"PNC (workday:External): HTTP Error 429: Too Many Requests",
 "Northern Trust (workday:northerntrust): HTTP Error 429: Too Many Requests",
 "USAA (workday:USAAJOBSWD): HTTP Error 429: Too Many Requests",
 "PayPal (workday:jobs): HTTP Error 429: Too Many Requests",
-"TransUnion (workday:TransUnion): HTTP Error 429: Too Many Requests",
 "Travelers (workday:External): HTTP Error 429: Too Many Requests",
 "Allstate (workday:allstate_careers): HTTP Error 429: Too Many Requests",
 "Centene (workday:Centene_External): HTTP Error 429: Too Many Requests",
-"CVS Health / Aetna (workday:CVS_Health_Careers): HTTP Error 429: Too Many Requests",
 "McKesson (workday:External_Careers): HTTP Error 429: Too Many Requests",
-"Cardinal Health (workday:EXT): HTTP Error 429: Too Many Requests",
 "Zus Health (lever:zushealth): HTTP Error 404: Not Found",
 "Cribl (greenhouse:cribl): HTTP Error 404: Not Found",
 "Blue Cross NC (workday:BCBSNC): HTTP Error 429: Too Many Requests",
@@ -227,8 +223,9 @@
 "UMB Bank (workday:UMBExternal): HTTP Error 429: Too Many Requests",
 "Truist (workday:Careers): HTTP Error 429: Too Many Requests",
 "BECU (workday:External): HTTP Error 429: Too Many Requests",
+"Evolent (workday:External): HTTP Error 429: Too Many Requests",
 "Blue Cross Blue Shield of Louisiana (workday:external): HTTP Error 429: Too Many Requests",
 "Kemper (workday:Kemper_Careers): HTTP Error 429: Too Many Requests"
 ],
-"updated": "2026-12-16T04:29:58+00:00"
+"updated": "2026-12-16T04:41:42+00:00"
 }
