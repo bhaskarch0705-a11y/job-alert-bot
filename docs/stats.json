@@ -216,19 +216,19 @@
 "tier2": 18
 },
 "2026-12-17": {
-"checked": 422,
+"checked": 436,
 "drops": {
 "location": 1,
 "low fit": 34,
 "no description": 2,
 "no sponsorship": 1,
-"seniority": 27,
-"title": 323
+"seniority": 28,
+"title": 336
 },
 "lower": 20,
 "reposts": 8,
 "resumes": 0,
-"runs": 8,
+"runs": 9,
 "tier1": 1,
 "tier2": 5
 }
@@ -246,6 +246,7 @@
 "Devoted Health (workday:Devoted): HTTP Error 429: Too Many Requests",
 "Labcorp (workday:External): HTTP Error 429: Too Many Requests",
 "Zus Health (lever:zushealth): HTTP Error 404: Not Found",
+"Palantir (lever:palantir): The read operation timed out",
 "Cribl (greenhouse:cribl): HTTP Error 404: Not Found",
 "Fifth Third Bank (workday:53careers): HTTP Error 429: Too Many Requests",
 "Unum (workday:External): HTTP Error 429: Too Many Requests",
@@ -289,5 +290,5 @@
 "Burns & Wilcox (icims:): HTTP Error 520: Unknown",
 "Banner Life (icims:): HTTP Error 520: Unknown"
 ],
-"updated": "2026-12-17T16:39:07+00:00"
+"updated": "2026-12-17T16:50:45+00:00"
 }
