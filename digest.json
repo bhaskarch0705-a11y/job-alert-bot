@@ -1,5 +1,28 @@
 {
-"pending": [],
+"pending": [
+{
+"id": "wd:elevancehealth:JR212296",
+"title": "Data Science / CX Intelligence \u2013 BI Developer Advisor",
+"url": "https://elevancehealth.wd1.myworkdayjobs.com/ANT/job/GA-ATLANTA-740-W-PEACHTREE-ST-NW/Data-Science---CX-Intelligence---BI-Developer-Advisor_JR212296-1",
+"location": "GA-ATLANTA, 740 W PEACHTREE ST NW",
+"age": 2,
+"pay": "",
+"company": "Elevance Health",
+"priority_company": true,
+"gem": false,
+"years": 5,
+"mode": "Hybrid",
+"note": "",
+"h1b": "H-1B: 99 data-role filings, 453 total (FY2026 Q1 to FY2026 Q4)",
+"match_label": "",
+"stack": 30,
+"score": 70,
+"tier": 2,
+"domain": "core",
+"tools": [],
+"why": "Domain +40 (domain company) | Title +20 | Exp +10 (asks 5 yrs)"
+}
+],
 "pending_low": [],
 "last_slot": "2026-12-17-18"
 }
