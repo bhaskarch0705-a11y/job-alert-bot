@@ -235,19 +235,20 @@
 "tier2": 14
 },
 "2026-12-18": {
-"checked": 837,
+"checked": 860,
 "drops": {
+"asks too many years": 1,
 "low fit": 2,
 "no description": 3,
 "no sponsorship": 1,
 "old posting": 2,
 "seniority": 16,
-"title": 756
+"title": 778
 },
 "lower": 12,
 "reposts": 37,
 "resumes": 0,
-"runs": 11,
+"runs": 12,
 "tier1": 3,
 "tier2": 5
 }
@@ -262,7 +263,6 @@
 "Nationwide (workday:Nationwide_Career): HTTP Error 429: Too Many Requests",
 "Humana (workday:Humana_External_Career_Site): HTTP Error 429: Too Many Requests",
 "Elevance Health (workday:ANT): HTTP Error 429: Too Many Requests",
-"Devoted Health (workday:Devoted): HTTP Error 429: Too Many Requests",
 "Labcorp (workday:External): HTTP Error 429: Too Many Requests",
 "Zus Health (lever:zushealth): HTTP Error 404: Not Found",
 "Cribl (greenhouse:cribl): HTTP Error 404: Not Found",
@@ -271,7 +271,6 @@
 "JPMorgan Chase (oracle:CX_1001): HTTP Error 302: Moved Temporarily",
 "U.S. Bank (workday:US_Bank_Careers): HTTP Error 429: Too Many Requests",
 "Morgan Stanley (workday:External): HTTP Error 429: Too Many Requests",
-"Raymond James (workday:RaymondJamesCareers): HTTP Error 429: Too Many Requests",
 "S&P Global (workday:SPGI_Careers): HTTP Error 429: Too Many Requests",
 "The Hartford (workday:Careers_External): HTTP Error 429: Too Many Requests",
 "Guardian Life (workday:Guardian-Life-Careers): HTTP Error 429: Too Many Requests",
@@ -285,6 +284,7 @@
 "R1 RCM (workday:R1RCM): HTTP Error 429: Too Many Requests",
 "CareSource (workday:CareSource): HTTP Error 429: Too Many Requests",
 "Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
+"Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests",
 "Piedmont Healthcare (icims:): HTTP Error 504: Gateway Time-out",
 "Fred Hutchinson Cancer Center (icims:): HTTP Error 504: Gateway Time-out",
 "Tallahassee Memorial HealthCare (icims:): HTTP Error 504: Gateway Time-out",
@@ -307,5 +307,5 @@
 "Burns & Wilcox (icims:): HTTP Error 504: Gateway Time-out",
 "Banner Life (icims:): HTTP Error 504: Gateway Time-out"
 ],
-"updated": "2026-12-18T18:37:13+00:00"
+"updated": "2026-12-18T18:50:13+00:00"
 }
