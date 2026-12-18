@@ -235,7 +235,7 @@
 "tier2": 14
 },
 "2026-12-18": {
-"checked": 1325,
+"checked": 1333,
 "drops": {
 "asks too many years": 5,
 "low fit": 4,
@@ -243,12 +243,12 @@
 "no sponsorship": 4,
 "old posting": 3,
 "seniority": 21,
-"title": 1193
+"title": 1201
 },
 "lower": 28,
 "reposts": 41,
 "resumes": 0,
-"runs": 16,
+"runs": 17,
 "tier1": 8,
 "tier2": 15
 }
@@ -309,5 +309,5 @@
 "Burns & Wilcox (icims:): HTTP Error 504: Gateway Time-out",
 "Banner Life (icims:): HTTP Error 504: Gateway Time-out"
 ],
-"updated": "2026-12-18T22:37:17+00:00"
+"updated": "2026-12-18T22:50:01+00:00"
 }
