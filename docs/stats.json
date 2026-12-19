@@ -254,7 +254,7 @@
 "tier2": 15
 },
 "2026-12-19": {
-"checked": 584,
+"checked": 594,
 "drops": {
 "location": 1,
 "low fit": 8,
@@ -262,12 +262,12 @@
 "no sponsorship": 5,
 "old posting": 3,
 "seniority": 14,
-"title": 502
+"title": 512
 },
 "lower": 13,
 "reposts": 26,
 "resumes": 0,
-"runs": 12,
+"runs": 13,
 "tier1": 1,
 "tier2": 10
 }
@@ -277,6 +277,8 @@
 "State Street (workday:Global): HTTP Error 429: Too Many Requests",
 "Fidelity (workday:FidelityCareers): HTTP Error 429: Too Many Requests",
 "Mastercard (workday:CorporateCareers): HTTP Error 429: Too Many Requests",
+"Fiserv (workday:EXT): HTTP Error 429: Too Many Requests",
+"Equifax (workday:External): HTTP Error 429: Too Many Requests",
 "Nationwide (workday:Nationwide_Career): HTTP Error 429: Too Many Requests",
 "Humana (workday:Humana_External_Career_Site): HTTP Error 429: Too Many Requests",
 "Elevance Health (workday:ANT): HTTP Error 429: Too Many Requests",
@@ -286,6 +288,7 @@
 "Cribl (greenhouse:cribl): HTTP Error 404: Not Found",
 "Fifth Third Bank (workday:53careers): HTTP Error 429: Too Many Requests",
 "Unum (workday:External): HTTP Error 429: Too Many Requests",
+"U.S. Bank (workday:US_Bank_Careers): HTTP Error 429: Too Many Requests",
 "Morgan Stanley (workday:External): HTTP Error 429: Too Many Requests",
 "Raymond James (workday:RaymondJamesCareers): HTTP Error 429: Too Many Requests",
 "S&P Global (workday:SPGI_Careers): HTTP Error 429: Too Many Requests",
@@ -295,7 +298,6 @@
 "Medtronic (workday:MedtronicCareers): HTTP Error 429: Too Many Requests",
 "Merck (workday:SearchJobs): HTTP Error 429: Too Many Requests",
 "Adobe (workday:external_experienced): HTTP Error 429: Too Many Requests",
-"Zillow (workday:Zillow_Group_External): HTTP Error 429: Too Many Requests",
 "Prime Therapeutics (workday:PrimeTherapeuticsCareers): HTTP Error 429: Too Many Requests",
 "R1 RCM (workday:R1RCM): HTTP Error 429: Too Many Requests",
 "CareSource (workday:CareSource): HTTP Error 429: Too Many Requests",
@@ -323,5 +325,5 @@
 "Burns & Wilcox (icims:): HTTP Error 504: Gateway Time-out",
 "Banner Life (icims:): HTTP Error 504: Gateway Time-out"
 ],
-"updated": "2026-12-19T18:16:42+00:00"
+"updated": "2026-12-19T18:30:05+00:00"
 }
