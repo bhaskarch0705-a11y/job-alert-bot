@@ -268,7 +268,7 @@
 "lower": 25,
 "reposts": 32,
 "resumes": 0,
-"runs": 19,
+"runs": 20,
 "tier1": 1,
 "tier2": 14
 }
@@ -287,7 +287,10 @@
 "Cardinal Health (workday:EXT): HTTP Error 429: Too Many Requests",
 "Zus Health (lever:zushealth): HTTP Error 404: Not Found",
 "Cribl (greenhouse:cribl): HTTP Error 404: Not Found",
+"Blue Cross NC (workday:BCBSNC): HTTP Error 429: Too Many Requests",
 "Wells Fargo (workday:WellsFargoJobs): HTTP Error 429: Too Many Requests",
+"Citi (workday:2): HTTP Error 429: Too Many Requests",
+"Synchrony (workday:careers): HTTP Error 429: Too Many Requests",
 "T. Rowe Price (workday:TRowePrice): HTTP Error 429: Too Many Requests",
 "Freddie Mac (workday:External): HTTP Error 429: Too Many Requests",
 "Prudential (workday:Careers): HTTP Error 429: Too Many Requests",
@@ -325,5 +328,5 @@
 "Burns & Wilcox (icims:): HTTP Error 504: Gateway Time-out",
 "Banner Life (icims:): HTTP Error 504: Gateway Time-out"
 ],
-"updated": "2026-12-19T22:28:19+00:00"
+"updated": "2026-12-19T22:40:02+00:00"
 }
