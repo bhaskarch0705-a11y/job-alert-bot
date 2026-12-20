@@ -254,7 +254,7 @@
 "tier2": 15
 },
 "2026-12-19": {
-"checked": 1320,
+"checked": 1420,
 "drops": {
 "asks too many years": 3,
 "location": 2,
@@ -263,28 +263,40 @@
 "no sponsorship": 8,
 "old posting": 5,
 "seniority": 19,
-"title": 1194
+"title": 1294
 },
 "lower": 25,
 "reposts": 33,
 "resumes": 0,
-"runs": 22,
+"runs": 23,
 "tier1": 3,
 "tier2": 16
 }
 },
 "feed_errors": [
-"Fidelity (workday:FidelityCareers): HTTP Error 429: Too Many Requests",
-"Mastercard (workday:CorporateCareers): HTTP Error 429: Too Many Requests",
+"Bank of America (workday:Lateral-US): HTTP Error 429: Too Many Requests",
+"State Street (workday:Global): HTTP Error 429: Too Many Requests",
 "Fiserv (workday:EXT): HTTP Error 429: Too Many Requests",
+"Equifax (workday:External): HTTP Error 429: Too Many Requests",
 "Nationwide (workday:Nationwide_Career): HTTP Error 429: Too Many Requests",
-"Elevance Health (workday:ANT): HTTP Error 429: Too Many Requests",
+"Humana (workday:Humana_External_Career_Site): HTTP Error 429: Too Many Requests",
 "Labcorp (workday:External): HTTP Error 429: Too Many Requests",
 "Zus Health (lever:zushealth): HTTP Error 404: Not Found",
 "Cribl (greenhouse:cribl): HTTP Error 404: Not Found",
 "Fifth Third Bank (workday:53careers): HTTP Error 429: Too Many Requests",
+"Unum (workday:External): HTTP Error 429: Too Many Requests",
+"U.S. Bank (workday:US_Bank_Careers): HTTP Error 429: Too Many Requests",
 "Morgan Stanley (workday:External): HTTP Error 429: Too Many Requests",
 "S&P Global (workday:SPGI_Careers): HTTP Error 429: Too Many Requests",
+"The Hartford (workday:Careers_External): HTTP Error 429: Too Many Requests",
+"Guardian Life (workday:Guardian-Life-Careers): HTTP Error 429: Too Many Requests",
+"Merck (workday:SearchJobs): HTTP Error 429: Too Many Requests",
+"Adobe (workday:external_experienced): HTTP Error 429: Too Many Requests",
+"KeyBank (workday:External_Career_Site): HTTP Error 429: Too Many Requests",
+"Prime Therapeutics (workday:PrimeTherapeuticsCareers): HTTP Error 429: Too Many Requests",
+"R1 RCM (workday:R1RCM): HTTP Error 429: Too Many Requests",
+"Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
+"Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests",
 "Piedmont Healthcare (icims:): HTTP Error 504: Gateway Time-out",
 "Fred Hutchinson Cancer Center (icims:): HTTP Error 504: Gateway Time-out",
 "Tallahassee Memorial HealthCare (icims:): HTTP Error 504: Gateway Time-out",
@@ -307,5 +319,5 @@
 "Burns & Wilcox (icims:): HTTP Error 504: Gateway Time-out",
 "Banner Life (icims:): HTTP Error 504: Gateway Time-out"
 ],
-"updated": "2026-12-20T00:39:41+00:00"
+"updated": "2026-12-20T00:53:38+00:00"
 }
