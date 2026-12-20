@@ -268,7 +268,7 @@
 "lower": 25,
 "reposts": 33,
 "resumes": 0,
-"runs": 25,
+"runs": 26,
 "tier1": 3,
 "tier2": 16
 }
@@ -305,7 +305,6 @@
 "R1 RCM (workday:R1RCM): HTTP Error 429: Too Many Requests",
 "CareSource (workday:CareSource): HTTP Error 429: Too Many Requests",
 "Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
-"Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests",
 "Piedmont Healthcare (icims:): HTTP Error 504: Gateway Time-out",
 "Fred Hutchinson Cancer Center (icims:): HTTP Error 504: Gateway Time-out",
 "Tallahassee Memorial HealthCare (icims:): HTTP Error 504: Gateway Time-out",
@@ -328,5 +327,5 @@
 "Burns & Wilcox (icims:): HTTP Error 504: Gateway Time-out",
 "Banner Life (icims:): HTTP Error 504: Gateway Time-out"
 ],
-"updated": "2026-12-20T01:18:40+00:00"
+"updated": "2026-12-20T05:52:54+00:00"
 }
