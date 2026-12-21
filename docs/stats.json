@@ -291,19 +291,19 @@
 "tier2": 4
 },
 "2026-12-21": {
-"checked": 467,
+"checked": 489,
 "drops": {
 "asks too many years": 1,
 "location": 2,
 "low fit": 2,
 "no sponsorship": 2,
 "seniority": 13,
-"title": 414
+"title": 436
 },
 "lower": 10,
 "reposts": 11,
 "resumes": 0,
-"runs": 8,
+"runs": 9,
 "tier1": 1,
 "tier2": 11
 }
@@ -323,6 +323,7 @@
 "Zus Health (lever:zushealth): HTTP Error 404: Not Found",
 "Cribl (greenhouse:cribl): HTTP Error 404: Not Found",
 "Fifth Third Bank (workday:53careers): HTTP Error 429: Too Many Requests",
+"Unum (workday:External): HTTP Error 429: Too Many Requests",
 "U.S. Bank (workday:US_Bank_Careers): HTTP Error 429: Too Many Requests",
 "Morgan Stanley (workday:External): HTTP Error 429: Too Many Requests",
 "Raymond James (workday:RaymondJamesCareers): HTTP Error 429: Too Many Requests",
@@ -335,6 +336,7 @@
 "Adobe (workday:external_experienced): HTTP Error 429: Too Many Requests",
 "Zillow (workday:Zillow_Group_External): HTTP Error 429: Too Many Requests",
 "KeyBank (workday:External_Career_Site): HTTP Error 429: Too Many Requests",
+"Prime Therapeutics (workday:PrimeTherapeuticsCareers): HTTP Error 429: Too Many Requests",
 "R1 RCM (workday:R1RCM): HTTP Error 429: Too Many Requests",
 "CareSource (workday:CareSource): HTTP Error 429: Too Many Requests",
 "Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
@@ -361,5 +363,5 @@
 "Burns & Wilcox (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Banner Life (icims:): <urlopen error [Errno -2] Name or service not known>"
 ],
-"updated": "2026-12-21T16:59:17+00:00"
+"updated": "2026-12-21T17:11:06+00:00"
 }
