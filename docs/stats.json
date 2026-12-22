@@ -310,21 +310,21 @@
 "tier2": 18
 },
 "2026-12-22": {
-"checked": 80,
+"checked": 106,
 "drops": {
 "location": 1,
-"title": 79
+"no description": 1,
+"title": 104
 },
 "lower": 0,
 "reposts": 0,
 "resumes": 0,
-"runs": 4,
+"runs": 5,
 "tier1": 0,
 "tier2": 0
 }
 },
 "feed_errors": [
-"Bank of America (workday:Lateral-US): HTTP Error 429: Too Many Requests",
 "State Street (workday:Global): HTTP Error 429: Too Many Requests",
 "Fidelity (workday:FidelityCareers): HTTP Error 429: Too Many Requests",
 "Mastercard (workday:CorporateCareers): HTTP Error 429: Too Many Requests",
@@ -333,7 +333,6 @@
 "Nationwide (workday:Nationwide_Career): HTTP Error 429: Too Many Requests",
 "Humana (workday:Humana_External_Career_Site): HTTP Error 429: Too Many Requests",
 "Elevance Health (workday:ANT): HTTP Error 429: Too Many Requests",
-"Devoted Health (workday:Devoted): HTTP Error 429: Too Many Requests",
 "Labcorp (workday:External): HTTP Error 429: Too Many Requests",
 "Zus Health (lever:zushealth): HTTP Error 404: Not Found",
 "Cribl (greenhouse:cribl): HTTP Error 404: Not Found",
@@ -356,7 +355,6 @@
 "CareSource (workday:CareSource): HTTP Error 429: Too Many Requests",
 "Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
 "Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests",
-"PointClickCare (lever:pointclickcare): The read operation timed out",
 "Piedmont Healthcare (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Fred Hutchinson Cancer Center (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Tallahassee Memorial HealthCare (icims:): <urlopen error [Errno -2] Name or service not known>",
@@ -379,5 +377,5 @@
 "Burns & Wilcox (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Banner Life (icims:): <urlopen error [Errno -2] Name or service not known>"
 ],
-"updated": "2026-12-22T13:38:40+00:00"
+"updated": "2026-12-22T13:50:25+00:00"
 }
