@@ -310,22 +310,23 @@
 "tier2": 18
 },
 "2026-12-22": {
-"checked": 285,
+"checked": 494,
 "drops": {
 "asks too many years": 1,
 "location": 1,
 "low fit": 2,
 "no description": 1,
 "no sponsorship": 1,
-"seniority": 6,
-"title": 255
+"old posting": 1,
+"seniority": 7,
+"title": 461
 },
 "lower": 9,
 "reposts": 4,
 "resumes": 0,
-"runs": 7,
+"runs": 8,
 "tier1": 0,
-"tier2": 5
+"tier2": 6
 }
 },
 "feed_errors": [
@@ -355,7 +356,6 @@
 "Merck (workday:SearchJobs): HTTP Error 429: Too Many Requests",
 "Adobe (workday:external_experienced): HTTP Error 429: Too Many Requests",
 "Zillow (workday:Zillow_Group_External): HTTP Error 429: Too Many Requests",
-"Gopuff (lever:gopuff): The read operation timed out",
 "KeyBank (workday:External_Career_Site): HTTP Error 429: Too Many Requests",
 "Prime Therapeutics (workday:PrimeTherapeuticsCareers): HTTP Error 429: Too Many Requests",
 "R1 RCM (workday:R1RCM): HTTP Error 429: Too Many Requests",
@@ -384,5 +384,5 @@
 "Burns & Wilcox (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Banner Life (icims:): <urlopen error [Errno -2] Name or service not known>"
 ],
-"updated": "2026-12-22T14:14:20+00:00"
+"updated": "2026-12-22T20:11:31+00:00"
 }
