@@ -1,5 +1,30 @@
 {
-"pending": [],
+"pending": [
+{
+"id": "wd:fiserv:R-10408706",
+"title": "Business Process Analyst, Communications",
+"url": "https://fiserv.wd5.myworkdayjobs.com/EXT/job/Marietta-Georgia/Business-Process-Analyst--Communications_R-10408706",
+"location": "Marietta, Georgia",
+"age": 1,
+"pay": "",
+"company": "Fiserv",
+"priority_company": true,
+"gem": false,
+"years": null,
+"mode": "On-site",
+"note": "",
+"h1b": "H-1B: no data-role filings found (FY2026 Q1 to FY2026 Q4)",
+"match_label": "",
+"stack": 30,
+"score": 70,
+"tier": 2,
+"domain": "core",
+"tools": [
+"SQL"
+],
+"why": "Domain +40 (domain company) | Tools +5 (SQL) | Title +20 | Exp +5 (not stated)"
+}
+],
 "pending_low": [],
 "last_slot": "2026-12-23-15"
 }
