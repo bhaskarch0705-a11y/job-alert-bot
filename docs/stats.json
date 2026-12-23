@@ -329,21 +329,21 @@
 "tier2": 15
 },
 "2026-12-23": {
-"checked": 1391,
+"checked": 1514,
 "drops": {
 "asks too many years": 1,
 "location": 9,
 "low fit": 4,
 "no description": 1,
 "no sponsorship": 1,
-"old posting": 5,
+"old posting": 6,
 "seniority": 10,
-"title": 1305
+"title": 1427
 },
 "lower": 15,
 "reposts": 32,
 "resumes": 0,
-"runs": 10,
+"runs": 11,
 "tier1": 0,
 "tier2": 8
 }
@@ -377,6 +377,7 @@
 "Intel (workday:External): HTTP Error 429: Too Many Requests",
 "UMB Bank (workday:UMBExternal): HTTP Error 429: Too Many Requests",
 "Truist (workday:Careers): HTTP Error 429: Too Many Requests",
+"BECU (workday:External): HTTP Error 429: Too Many Requests",
 "Evolent (workday:External): HTTP Error 429: Too Many Requests",
 "Blue Cross Blue Shield of Louisiana (workday:external): HTTP Error 429: Too Many Requests",
 "Kemper (workday:Kemper_Careers): HTTP Error 429: Too Many Requests",
@@ -402,5 +403,5 @@
 "Burns & Wilcox (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Banner Life (icims:): <urlopen error [Errno -2] Name or service not known>"
 ],
-"updated": "2026-12-23T16:20:20+00:00"
+"updated": "2026-12-23T21:02:48+00:00"
 }
