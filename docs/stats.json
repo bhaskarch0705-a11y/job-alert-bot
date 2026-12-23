@@ -329,41 +329,36 @@
 "tier2": 15
 },
 "2026-12-23": {
-"checked": 653,
+"checked": 1059,
 "drops": {
-"location": 2,
+"location": 8,
 "low fit": 4,
-"seniority": 7,
-"title": 591
+"seniority": 8,
+"title": 984
 },
 "lower": 15,
-"reposts": 30,
+"reposts": 32,
 "resumes": 0,
-"runs": 7,
+"runs": 8,
 "tier1": 0,
-"tier2": 4
+"tier2": 8
 }
 },
 "feed_errors": [
-"PNC (workday:External): HTTP Error 429: Too Many Requests",
-"USAA (workday:USAAJOBSWD): HTTP Error 429: Too Many Requests",
-"PayPal (workday:jobs): HTTP Error 429: Too Many Requests",
-"TransUnion (workday:TransUnion): HTTP Error 429: Too Many Requests",
-"Travelers (workday:External): HTTP Error 429: Too Many Requests",
-"Allstate (workday:allstate_careers): HTTP Error 429: Too Many Requests",
-"Centene (workday:Centene_External): HTTP Error 429: Too Many Requests",
-"CVS Health / Aetna (workday:CVS_Health_Careers): HTTP Error 429: Too Many Requests",
-"McKesson (workday:External_Careers): HTTP Error 429: Too Many Requests",
+"Fidelity (workday:FidelityCareers): HTTP Error 429: Too Many Requests",
+"Fiserv (workday:EXT): HTTP Error 429: Too Many Requests",
+"Nationwide (workday:Nationwide_Career): HTTP Error 429: Too Many Requests",
+"Humana (workday:Humana_External_Career_Site): HTTP Error 429: Too Many Requests",
+"Elevance Health (workday:ANT): HTTP Error 429: Too Many Requests",
+"Devoted Health (workday:Devoted): HTTP Error 429: Too Many Requests",
+"Labcorp (workday:External): HTTP Error 429: Too Many Requests",
 "Zus Health (lever:zushealth): HTTP Error 404: Not Found",
 "Cribl (greenhouse:cribl): HTTP Error 404: Not Found",
-"Blue Cross NC (workday:BCBSNC): HTTP Error 429: Too Many Requests",
-"Citi (workday:2): HTTP Error 429: Too Many Requests",
-"Cigna / Evernorth (workday:cignacareers): HTTP Error 429: Too Many Requests",
-"Abbott (workday:abbottcareers): HTTP Error 429: Too Many Requests",
-"Pfizer (workday:PfizerCareers): HTTP Error 429: Too Many Requests",
-"UMB Bank (workday:UMBExternal): HTTP Error 429: Too Many Requests",
-"Truist (workday:Careers): HTTP Error 429: Too Many Requests",
-"BECU (workday:External): HTTP Error 429: Too Many Requests",
+"Fifth Third Bank (workday:53careers): HTTP Error 429: Too Many Requests",
+"Unum (workday:External): HTTP Error 429: Too Many Requests",
+"U.S. Bank (workday:US_Bank_Careers): HTTP Error 429: Too Many Requests",
+"Morgan Stanley (workday:External): HTTP Error 429: Too Many Requests",
+"Raymond James (workday:RaymondJamesCareers): HTTP Error 429: Too Many Requests",
 "Piedmont Healthcare (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Fred Hutchinson Cancer Center (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Tallahassee Memorial HealthCare (icims:): <urlopen error [Errno -2] Name or service not known>",
@@ -386,5 +381,5 @@
 "Burns & Wilcox (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Banner Life (icims:): <urlopen error [Errno -2] Name or service not known>"
 ],
-"updated": "2026-12-23T15:40:52+00:00"
+"updated": "2026-12-23T15:53:23+00:00"
 }
