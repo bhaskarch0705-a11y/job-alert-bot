@@ -310,23 +310,23 @@
 "tier2": 18
 },
 "2026-12-22": {
-"checked": 541,
+"checked": 763,
 "drops": {
-"asks too many years": 1,
+"asks too many years": 3,
 "location": 1,
-"low fit": 2,
+"low fit": 5,
 "no description": 1,
 "no sponsorship": 1,
 "old posting": 1,
-"seniority": 7,
-"title": 508
+"seniority": 21,
+"title": 681
 },
-"lower": 9,
-"reposts": 4,
+"lower": 22,
+"reposts": 10,
 "resumes": 0,
-"runs": 12,
-"tier1": 0,
-"tier2": 6
+"runs": 13,
+"tier1": 2,
+"tier2": 15
 }
 },
 "feed_errors": [
@@ -384,5 +384,5 @@
 "Burns & Wilcox (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Banner Life (icims:): <urlopen error [Errno -2] Name or service not known>"
 ],
-"updated": "2026-12-22T20:57:11+00:00"
+"updated": "2026-12-23T00:59:54+00:00"
 }
