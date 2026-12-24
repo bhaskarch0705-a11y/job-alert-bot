@@ -329,23 +329,23 @@
 "tier2": 15
 },
 "2026-12-23": {
-"checked": 1737,
+"checked": 1947,
 "drops": {
-"asks too many years": 1,
+"asks too many years": 6,
 "location": 9,
-"low fit": 5,
+"low fit": 11,
 "no description": 6,
-"no sponsorship": 1,
+"no sponsorship": 3,
 "old posting": 6,
-"seniority": 10,
-"title": 1638
+"seniority": 15,
+"title": 1797
 },
-"lower": 15,
-"reposts": 32,
+"lower": 29,
+"reposts": 37,
 "resumes": 0,
-"runs": 15,
-"tier1": 4,
-"tier2": 10
+"runs": 16,
+"tier1": 6,
+"tier2": 22
 }
 },
 "feed_errors": [
@@ -353,6 +353,7 @@
 "State Street (workday:Global): HTTP Error 429: Too Many Requests",
 "Fidelity (workday:FidelityCareers): HTTP Error 429: Too Many Requests",
 "Mastercard (workday:CorporateCareers): HTTP Error 429: Too Many Requests",
+"Fiserv (workday:EXT): HTTP Error 429: Too Many Requests",
 "Equifax (workday:External): HTTP Error 429: Too Many Requests",
 "Nationwide (workday:Nationwide_Career): HTTP Error 429: Too Many Requests",
 "Humana (workday:Humana_External_Career_Site): HTTP Error 429: Too Many Requests",
@@ -373,8 +374,6 @@
 "Medtronic (workday:MedtronicCareers): HTTP Error 429: Too Many Requests",
 "Merck (workday:SearchJobs): HTTP Error 429: Too Many Requests",
 "Adobe (workday:external_experienced): HTTP Error 429: Too Many Requests",
-"Zillow (workday:Zillow_Group_External): HTTP Error 429: Too Many Requests",
-"KeyBank (workday:External_Career_Site): HTTP Error 429: Too Many Requests",
 "Prime Therapeutics (workday:PrimeTherapeuticsCareers): HTTP Error 429: Too Many Requests",
 "R1 RCM (workday:R1RCM): HTTP Error 429: Too Many Requests",
 "CareSource (workday:CareSource): HTTP Error 429: Too Many Requests",
@@ -402,5 +401,5 @@
 "Burns & Wilcox (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Banner Life (icims:): <urlopen error [Errno -2] Name or service not known>"
 ],
-"updated": "2026-12-23T21:53:47+00:00"
+"updated": "2026-12-24T02:12:48+00:00"
 }
