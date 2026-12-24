@@ -348,16 +348,20 @@
 "tier2": 23
 },
 "2026-12-24": {
-"checked": 24,
+"checked": 243,
 "drops": {
-"title": 24
+"asks too many years": 1,
+"low fit": 7,
+"no sponsorship": 3,
+"seniority": 12,
+"title": 190
 },
-"lower": 0,
-"reposts": 0,
+"lower": 16,
+"reposts": 10,
 "resumes": 0,
-"runs": 5,
-"tier1": 0,
-"tier2": 0
+"runs": 6,
+"tier1": 1,
+"tier2": 3
 }
 },
 "feed_errors": [
@@ -393,7 +397,6 @@
 "R1 RCM (workday:R1RCM): HTTP Error 429: Too Many Requests",
 "CareSource (workday:CareSource): HTTP Error 429: Too Many Requests",
 "Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
-"Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests",
 "Piedmont Healthcare (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Fred Hutchinson Cancer Center (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Tallahassee Memorial HealthCare (icims:): <urlopen error [Errno -2] Name or service not known>",
@@ -416,5 +419,5 @@
 "Burns & Wilcox (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Banner Life (icims:): <urlopen error [Errno -2] Name or service not known>"
 ],
-"updated": "2026-12-24T10:36:34+00:00"
+"updated": "2026-12-24T16:59:47+00:00"
 }
