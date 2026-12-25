@@ -366,23 +366,24 @@
 "tier2": 17
 },
 "2026-12-25": {
-"checked": 289,
+"checked": 345,
 "drops": {
-"low fit": 3,
+"low fit": 4,
 "no sponsorship": 1,
-"seniority": 35,
-"title": 226
+"seniority": 38,
+"title": 273
 },
-"lower": 10,
+"lower": 14,
 "reposts": 7,
 "resumes": 0,
-"runs": 10,
+"runs": 11,
 "tier1": 0,
-"tier2": 7
+"tier2": 8
 }
 },
 "feed_errors": [
 "PNC (workday:External): HTTP Error 429: Too Many Requests",
+"Northern Trust (workday:northerntrust): HTTP Error 429: Too Many Requests",
 "USAA (workday:USAAJOBSWD): HTTP Error 429: Too Many Requests",
 "PayPal (workday:jobs): HTTP Error 429: Too Many Requests",
 "TransUnion (workday:TransUnion): HTTP Error 429: Too Many Requests",
@@ -394,11 +395,9 @@
 "Cardinal Health (workday:EXT): HTTP Error 429: Too Many Requests",
 "Zus Health (lever:zushealth): HTTP Error 404: Not Found",
 "Cribl (greenhouse:cribl): HTTP Error 404: Not Found",
-"Blue Cross NC (workday:BCBSNC): HTTP Error 429: Too Many Requests",
 "JPMorgan Chase (oracle:CX_1001): HTTP Error 302: Moved Temporarily",
 "Wells Fargo (workday:WellsFargoJobs): HTTP Error 429: Too Many Requests",
 "Citi (workday:2): HTTP Error 429: Too Many Requests",
-"Synchrony (workday:careers): HTTP Error 429: Too Many Requests",
 "T. Rowe Price (workday:TRowePrice): HTTP Error 429: Too Many Requests",
 "Prudential (workday:Careers): HTTP Error 429: Too Many Requests",
 "Cigna / Evernorth (workday:cignacareers): HTTP Error 429: Too Many Requests",
@@ -409,9 +408,9 @@
 "Intel (workday:External): HTTP Error 429: Too Many Requests",
 "UMB Bank (workday:UMBExternal): HTTP Error 429: Too Many Requests",
 "Truist (workday:Careers): HTTP Error 429: Too Many Requests",
+"BECU (workday:External): HTTP Error 429: Too Many Requests",
 "Evolent (workday:External): HTTP Error 429: Too Many Requests",
 "Blue Cross Blue Shield of Louisiana (workday:external): HTTP Error 429: Too Many Requests",
-"Kemper (workday:Kemper_Careers): HTTP Error 429: Too Many Requests",
 "Piedmont Healthcare (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Fred Hutchinson Cancer Center (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Tallahassee Memorial HealthCare (icims:): <urlopen error [Errno -2] Name or service not known>",
@@ -434,5 +433,5 @@
 "Burns & Wilcox (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Banner Life (icims:): <urlopen error [Errno -2] Name or service not known>"
 ],
-"updated": "2026-12-25T17:48:09+00:00"
+"updated": "2026-12-25T22:27:24+00:00"
 }
