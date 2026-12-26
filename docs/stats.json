@@ -376,7 +376,7 @@
 "lower": 14,
 "reposts": 7,
 "resumes": 0,
-"runs": 19,
+"runs": 20,
 "tier1": 0,
 "tier2": 8
 }
@@ -398,7 +398,6 @@
 "Fifth Third Bank (workday:53careers): HTTP Error 429: Too Many Requests",
 "Unum (workday:External): HTTP Error 429: Too Many Requests",
 "JPMorgan Chase (oracle:CX_1001): HTTP Error 302: Moved Temporarily",
-"U.S. Bank (workday:US_Bank_Careers): HTTP Error 429: Too Many Requests",
 "Morgan Stanley (workday:External): HTTP Error 429: Too Many Requests",
 "Raymond James (workday:RaymondJamesCareers): HTTP Error 429: Too Many Requests",
 "S&P Global (workday:SPGI_Careers): HTTP Error 429: Too Many Requests",
@@ -437,5 +436,5 @@
 "Burns & Wilcox (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Banner Life (icims:): <urlopen error [Errno -2] Name or service not known>"
 ],
-"updated": "2026-12-26T03:18:46+00:00"
+"updated": "2026-12-26T03:30:31+00:00"
 }
