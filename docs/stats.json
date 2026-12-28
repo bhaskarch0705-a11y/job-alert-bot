@@ -413,18 +413,18 @@
 "tier2": 10
 },
 "2026-12-28": {
-"checked": 168,
+"checked": 425,
 "drops": {
-"low fit": 1,
-"seniority": 8,
-"title": 142
+"low fit": 6,
+"seniority": 14,
+"title": 373
 },
-"lower": 8,
-"reposts": 8,
+"lower": 13,
+"reposts": 13,
 "resumes": 0,
-"runs": 5,
-"tier1": 0,
-"tier2": 1
+"runs": 6,
+"tier1": 2,
+"tier2": 4
 }
 },
 "feed_errors": [
@@ -432,7 +432,10 @@
 "State Street (workday:Global): HTTP Error 429: Too Many Requests",
 "Fidelity (workday:FidelityCareers): HTTP Error 429: Too Many Requests",
 "Mastercard (workday:CorporateCareers): HTTP Error 429: Too Many Requests",
+"Fiserv (workday:EXT): HTTP Error 429: Too Many Requests",
+"Equifax (workday:External): HTTP Error 429: Too Many Requests",
 "Nationwide (workday:Nationwide_Career): HTTP Error 429: Too Many Requests",
+"Humana (workday:Humana_External_Career_Site): HTTP Error 429: Too Many Requests",
 "Elevance Health (workday:ANT): HTTP Error 429: Too Many Requests",
 "Devoted Health (workday:Devoted): HTTP Error 429: Too Many Requests",
 "Labcorp (workday:External): HTTP Error 429: Too Many Requests",
@@ -456,7 +459,6 @@
 "R1 RCM (workday:R1RCM): HTTP Error 429: Too Many Requests",
 "CareSource (workday:CareSource): HTTP Error 429: Too Many Requests",
 "Great American Insurance (workday:GAIG_External): HTTP Error 429: Too Many Requests",
-"Porch Insurance (workday:careers): HTTP Error 429: Too Many Requests",
 "Piedmont Healthcare (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Fred Hutchinson Cancer Center (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Tallahassee Memorial HealthCare (icims:): <urlopen error [Errno -2] Name or service not known>",
@@ -479,5 +481,5 @@
 "Burns & Wilcox (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Banner Life (icims:): <urlopen error [Errno -2] Name or service not known>"
 ],
-"updated": "2026-12-28T14:39:39+00:00"
+"updated": "2026-12-28T23:37:59+00:00"
 }
