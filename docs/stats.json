@@ -444,6 +444,19 @@
 "runs": 19,
 "tier1": 2,
 "tier2": 20
+},
+"2026-12-30": {
+"checked": 31,
+"drops": {
+"location": 1,
+"title": 30
+},
+"lower": 0,
+"reposts": 0,
+"resumes": 0,
+"runs": 1,
+"tier1": 0,
+"tier2": 0
 }
 },
 "feed_errors": [
@@ -452,7 +465,6 @@
 "Fidelity (workday:FidelityCareers): HTTP Error 429: Too Many Requests",
 "Mastercard (workday:CorporateCareers): HTTP Error 429: Too Many Requests",
 "Fiserv (workday:EXT): HTTP Error 429: Too Many Requests",
-"Equifax (workday:External): HTTP Error 429: Too Many Requests",
 "Nationwide (workday:Nationwide_Career): HTTP Error 429: Too Many Requests",
 "Humana (workday:Humana_External_Career_Site): HTTP Error 429: Too Many Requests",
 "Elevance Health (workday:ANT): HTTP Error 429: Too Many Requests",
@@ -502,5 +514,5 @@
 "Burns & Wilcox (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Banner Life (icims:): <urlopen error [Errno -2] Name or service not known>"
 ],
-"updated": "2026-12-30T03:12:14+00:00"
+"updated": "2026-12-30T10:16:21+00:00"
 }
