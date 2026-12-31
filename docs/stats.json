@@ -464,18 +464,18 @@
 "tier2": 6
 },
 "2026-12-31": {
-"checked": 792,
+"checked": 795,
 "drops": {
 "location": 4,
 "low fit": 1,
 "no sponsorship": 2,
 "seniority": 6,
-"title": 739
+"title": 742
 },
 "lower": 17,
 "reposts": 19,
 "resumes": 1,
-"runs": 13,
+"runs": 14,
 "tier1": 2,
 "tier2": 2
 }
@@ -498,10 +498,8 @@
 "Treasury Prime (greenhouse:treasuryprime): HTTP Error 404: Not Found",
 "Wells Fargo (workday:WellsFargoJobs): HTTP Error 429: Too Many Requests",
 "Citi (workday:2): HTTP Error 429: Too Many Requests",
-"Synchrony (workday:careers): HTTP Error 429: Too Many Requests",
 "T. Rowe Price (workday:TRowePrice): HTTP Error 429: Too Many Requests",
 "Freddie Mac (workday:External): HTTP Error 429: Too Many Requests",
-"Prudential (workday:Careers): HTTP Error 429: Too Many Requests",
 "Cigna / Evernorth (workday:cignacareers): HTTP Error 429: Too Many Requests",
 "Abbott (workday:abbottcareers): HTTP Error 429: Too Many Requests",
 "Pfizer (workday:PfizerCareers): HTTP Error 429: Too Many Requests",
@@ -537,5 +535,5 @@
 "Burns & Wilcox (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Banner Life (icims:): <urlopen error [Errno -2] Name or service not known>"
 ],
-"updated": "2026-12-31T22:08:01+00:00"
+"updated": "2026-12-31T22:20:04+00:00"
 }
