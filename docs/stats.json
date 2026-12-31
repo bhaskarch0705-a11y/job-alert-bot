@@ -464,18 +464,18 @@
 "tier2": 6
 },
 "2026-12-31": {
-"checked": 470,
+"checked": 471,
 "drops": {
 "location": 1,
 "low fit": 1,
 "no sponsorship": 1,
 "seniority": 2,
-"title": 435
+"title": 436
 },
 "lower": 13,
 "reposts": 14,
 "resumes": 1,
-"runs": 7,
+"runs": 8,
 "tier1": 2,
 "tier2": 1
 }
@@ -487,7 +487,6 @@
 "PayPal (workday:jobs): HTTP Error 429: Too Many Requests",
 "TransUnion (workday:TransUnion): HTTP Error 429: Too Many Requests",
 "Travelers (workday:External): HTTP Error 429: Too Many Requests",
-"Allstate (workday:allstate_careers): HTTP Error 429: Too Many Requests",
 "Centene (workday:Centene_External): HTTP Error 429: Too Many Requests",
 "CVS Health / Aetna (workday:CVS_Health_Careers): HTTP Error 429: Too Many Requests",
 "McKesson (workday:External_Careers): HTTP Error 429: Too Many Requests",
@@ -512,8 +511,6 @@
 "Truist (workday:Careers): HTTP Error 429: Too Many Requests",
 "BECU (workday:External): HTTP Error 429: Too Many Requests",
 "Evolent (workday:External): HTTP Error 429: Too Many Requests",
-"Blue Cross Blue Shield of Louisiana (workday:external): HTTP Error 429: Too Many Requests",
-"Kemper (workday:Kemper_Careers): HTTP Error 429: Too Many Requests",
 "Piedmont Healthcare (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Fred Hutchinson Cancer Center (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Tallahassee Memorial HealthCare (icims:): <urlopen error [Errno -2] Name or service not known>",
@@ -536,5 +533,5 @@
 "Burns & Wilcox (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Banner Life (icims:): <urlopen error [Errno -2] Name or service not known>"
 ],
-"updated": "2026-12-31T16:09:39+00:00"
+"updated": "2026-12-31T16:21:50+00:00"
 }
