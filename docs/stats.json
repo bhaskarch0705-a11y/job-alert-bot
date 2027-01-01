@@ -475,7 +475,7 @@
 "lower": 17,
 "reposts": 19,
 "resumes": 1,
-"runs": 18,
+"runs": 19,
 "tier1": 2,
 "tier2": 2
 }
@@ -511,7 +511,7 @@
 "UMB Bank (workday:UMBExternal): HTTP Error 429: Too Many Requests",
 "Truist (workday:Careers): HTTP Error 429: Too Many Requests",
 "BECU (workday:External): HTTP Error 429: Too Many Requests",
-"Zelis (workday:ZelisCareers): HTTP Error 429: Too Many Requests",
+"Zelis (workday:ZelisCareers): HTTP Error 403: Forbidden",
 "Evolent (workday:External): HTTP Error 429: Too Many Requests",
 "Blue Cross Blue Shield of Louisiana (workday:external): HTTP Error 429: Too Many Requests",
 "Kemper (workday:Kemper_Careers): HTTP Error 429: Too Many Requests",
@@ -537,5 +537,5 @@
 "Burns & Wilcox (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Banner Life (icims:): <urlopen error [Errno -2] Name or service not known>"
 ],
-"updated": "2027-01-01T02:48:51+00:00"
+"updated": "2027-01-01T03:00:10+00:00"
 }
