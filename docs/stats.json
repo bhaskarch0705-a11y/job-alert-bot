@@ -480,25 +480,26 @@
 "tier2": 2
 },
 "2027-01-01": {
-"checked": 581,
+"checked": 609,
 "drops": {
 "location": 1,
 "low fit": 5,
 "no description": 1,
 "no sponsorship": 2,
 "seniority": 5,
-"title": 533
+"title": 556
 },
-"lower": 20,
-"reposts": 6,
+"lower": 23,
+"reposts": 7,
 "resumes": 0,
-"runs": 10,
+"runs": 11,
 "tier1": 0,
-"tier2": 8
+"tier2": 9
 }
 },
 "feed_errors": [
 "PNC (workday:External): HTTP Error 429: Too Many Requests",
+"Northern Trust (workday:northerntrust): HTTP Error 429: Too Many Requests",
 "USAA (workday:USAAJOBSWD): HTTP Error 429: Too Many Requests",
 "PayPal (workday:jobs): HTTP Error 429: Too Many Requests",
 "TransUnion (workday:TransUnion): HTTP Error 429: Too Many Requests",
@@ -515,20 +516,18 @@
 "Wells Fargo (workday:WellsFargoJobs): HTTP Error 429: Too Many Requests",
 "Citi (workday:2): HTTP Error 429: Too Many Requests",
 "Synchrony (workday:careers): HTTP Error 429: Too Many Requests",
-"T. Rowe Price (workday:TRowePrice): HTTP Error 429: Too Many Requests",
 "Freddie Mac (workday:External): HTTP Error 429: Too Many Requests",
-"Prudential (workday:Careers): HTTP Error 429: Too Many Requests",
 "Cigna / Evernorth (workday:cignacareers): HTTP Error 429: Too Many Requests",
 "Abbott (workday:abbottcareers): HTTP Error 429: Too Many Requests",
 "Pfizer (workday:PfizerCareers): HTTP Error 429: Too Many Requests",
 "Thermo Fisher (workday:ThermoFisherCareers): HTTP Error 429: Too Many Requests",
-"NVIDIA (workday:NVIDIAExternalCareerSite): HTTP Error 429: Too Many Requests",
 "Intel (workday:External): HTTP Error 429: Too Many Requests",
-"UMB Bank (workday:UMBExternal): HTTP Error 429: Too Many Requests",
 "Truist (workday:Careers): HTTP Error 429: Too Many Requests",
 "BECU (workday:External): HTTP Error 429: Too Many Requests",
 "Zelis (workday:ZelisCareers): HTTP Error 403: Forbidden",
+"Evolent (workday:External): HTTP Error 429: Too Many Requests",
 "Blue Cross Blue Shield of Louisiana (workday:external): HTTP Error 429: Too Many Requests",
+"Kemper (workday:Kemper_Careers): HTTP Error 429: Too Many Requests",
 "Piedmont Healthcare (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Fred Hutchinson Cancer Center (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Tallahassee Memorial HealthCare (icims:): <urlopen error [Errno -2] Name or service not known>",
@@ -551,5 +550,5 @@
 "Burns & Wilcox (icims:): <urlopen error [Errno -2] Name or service not known>",
 "Banner Life (icims:): <urlopen error [Errno -2] Name or service not known>"
 ],
-"updated": "2027-01-01T19:29:00+00:00"
+"updated": "2027-01-02T00:27:25+00:00"
 }
